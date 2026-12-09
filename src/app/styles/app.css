@@ -259,8 +259,8 @@
     pointer-events: none;
     opacity: 0;
     background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--text-on-primary) 85%, transparent) 50%, transparent 62%) 110% 0 / 260% 100% no-repeat;
-    -webkit-mask: url("../../shared/assets/brand/hero-logo-dark.webp") center / 100% 100% no-repeat;
-    mask: url("../../shared/assets/brand/hero-logo-dark.webp") center / 100% 100% no-repeat;
+    -webkit-mask: url("../../shared/assets/brand/logo-dark.svg") center / 100% 100% no-repeat;
+    mask: url("../../shared/assets/brand/logo-dark.svg") center / 100% 100% no-repeat;
   }
 
   @media (prefers-reduced-motion: no-preference) {

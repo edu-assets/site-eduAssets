@@ -7,10 +7,11 @@ import "./styles/app.css";
 export function links(): Route.LinkDescriptors {
   return [
     { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/ibm-plex-sans-latin-wght.woff2", crossOrigin: "anonymous" },
-    { rel: "icon", href: "/favicon.ico?v=2", sizes: "48x48" },
-    { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
-    { rel: "icon", type: "image/png", href: "/favicon/icon-48.png?v=2" },
-    { rel: "apple-touch-icon", sizes: "180x180", href: "/favicon/icon-180.png?v=2" },
+    { rel: "icon", href: "/favicon.ico?v=3", sizes: "48x48" },
+    { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=3" },
+    { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon/icon-32.png?v=3" },
+    { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon/icon-48.png?v=3" },
+    { rel: "apple-touch-icon", sizes: "180x180", href: "/favicon/icon-180.png?v=3" },
     { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
   ];
 }
