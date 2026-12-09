@@ -7,6 +7,7 @@ export const ui = {
     toDark: "Ativar tema escuro", toLight: "Ativar tema claro",
     language: "Idioma", otherLanguage: "Read in English", email: "E-mail", home: "Página inicial do eduAssets",
     pauseVideo: "Pausar vídeo", playVideo: "Reproduzir vídeo",
+    zoomShot: "Ampliar captura", closeShot: "Fechar captura",
     consent: {
       title: "Cookies de estatísticas",
       text: "Com o seu aceite, usamos o Google Analytics para entender, de forma agregada, como o site é visitado. Sem aceite, nenhum script do Google é carregado.",
@@ -28,6 +29,7 @@ export const ui = {
     toDark: "Switch to dark theme", toLight: "Switch to light theme",
     language: "Language", otherLanguage: "Ler em português", email: "Email", home: "eduAssets home page",
     pauseVideo: "Pause video", playVideo: "Play video",
+    zoomShot: "Enlarge screenshot", closeShot: "Close screenshot",
     consent: {
       title: "Statistics cookies",
       text: "With your consent, we use Google Analytics to understand, in aggregate, how the site is visited. Without consent, no Google script is loaded.",

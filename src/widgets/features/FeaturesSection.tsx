@@ -8,11 +8,11 @@ import emprestimosLight from "~/shared/assets/screenshots/emprestimos-light.webp
 import { useContent } from "~/shared/content";
 import { Icon, type IconName } from "~/shared/ui/Icon";
 import { Section } from "~/shared/ui/Section";
-import { Window } from "~/shared/ui/Window";
+import { Screenshot, type Shot } from "./Screenshot";
 
 // Screenshots by content key, with their intrinsic size so the frame is reserved before they load. The app is
 // captured in dark; the light files are derived from them by scripts/light-screenshots.py, and each theme shows its own.
-const SHOTS: Record<string, { dark: string; light: string; width: number; height: number }> = {
+const SHOTS: Record<string, Shot> = {
   emprestimos: { dark: emprestimos, light: emprestimosLight, width: 1344, height: 629 },
   dashboard: { dark: dashboard, light: dashboardLight, width: 1107, height: 644 },
   controle: { dark: controle, light: controleLight, width: 1352, height: 690 },
@@ -41,7 +41,7 @@ export function FeaturesSection() {
 
   return (
     <Section id="features" title={features.title}>
-      <div data-reveal role="tablist" aria-label={features.title} onKeyDown={onKeyDown} className="mt-10 flex gap-1 overflow-x-auto border-b border-line">
+      <div data-reveal role="tablist" aria-label={features.title} onKeyDown={onKeyDown} className="mt-10 grid grid-cols-3 border-b border-line sm:flex sm:gap-1">
         {features.rows.map((row, index) => (
           <button
             key={row.title}
@@ -55,7 +55,7 @@ export function FeaturesSection() {
             aria-controls={`${id}-panel-${index}`}
             tabIndex={active === index ? 0 : -1}
             onClick={() => setActive(index)}
-            className="-mb-px shrink-0 border-b-2 border-transparent px-4 py-3 text-sm font-semibold whitespace-nowrap text-muted transition-colors duration-400 ease-soft hover:text-ink aria-selected:border-brand aria-selected:text-ink"
+            className="-mb-px border-b-2 border-transparent px-2 py-3 text-xs font-semibold text-balance text-muted sm:shrink-0 sm:px-4 sm:text-sm sm:whitespace-nowrap transition-colors duration-400 ease-soft hover:text-ink aria-selected:border-brand aria-selected:text-ink"
           >
             {row.title}
           </button>
@@ -84,12 +84,7 @@ export function FeaturesSection() {
                 ))}
               </ul>
             </div>
-            {shot && (
-              <Window address="app.eduassets.tech" caption={row.shot.caption} className="mt-8">
-                <img src={shot.light} width={shot.width} height={shot.height} alt={row.shot.alt} loading="lazy" decoding="async" className="block h-auto w-full dark:hidden" />
-                <img src={shot.dark} width={shot.width} height={shot.height} alt={row.shot.alt} loading="lazy" decoding="async" className="hidden h-auto w-full dark:block" />
-              </Window>
-            )}
+            {shot && <Screenshot shot={shot} alt={row.shot.alt} caption={row.shot.caption} />}
           </div>
         );
       })}

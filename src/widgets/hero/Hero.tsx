@@ -28,7 +28,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="hero relative isolate overflow-hidden">
       <div aria-hidden="true" className="hero-ground absolute inset-0 z-(--z-below)" />
       <div className="mx-auto grid w-full max-w-wide gap-12 px-5 md:grid-cols-12 md:items-center md:gap-8 md:px-8">
-        <div className="hero-copy flex flex-col justify-center md:col-span-7 md:pr-8">
+        <div className="hero-copy flex flex-col justify-center pt-14 md:col-span-7 md:pt-0 md:pr-8">
           <h1 id="hero-title" className="rise max-w-2xl text-2xl font-semibold tracking-tight">
             <span className="text-brand-ink">eduAssets</span>, {hero.title}
           </h1>
