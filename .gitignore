@@ -5,3 +5,15 @@ test-results/
 playwright-report/
 .env
 .DS_Store
+
+# AI-assisted working files: kept locally, never tracked
+DESIGN.md
+PRODUCT.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.impeccable/
+.omc/
+.cursor/
+docs/design/

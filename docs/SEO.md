@@ -9,7 +9,7 @@ Este documento registra as configurações mantidas no repositório do site púb
 - Aplicação: `https://app.eduassets.tech/` — não é incluída no sitemap do site institucional.
 - API: `https://api.eduassets.tech/` — não é incluída no sitemap.
 
-As páginas PT/EN usam canonicals próprios, `hreflang` recíproco e `x-default` apontando para a versão em português. O `robots.txt` público aponta para `https://eduassets.tech/sitemap.xml`, que referencia o sitemap gerado pelo Astro.
+As páginas PT/EN usam canonicals próprios, `hreflang` recíproco e `x-default` apontando para a versão em português. O `robots.txt` público aponta para `https://eduassets.tech/sitemap.xml`, gerado no build por `scripts/postbuild.ts` a partir da lista de páginas em `src/shared/config/pages.ts`.
 
 O host `app.eduassets.tech` é operacional e não deve aparecer na busca. O frontend da aplicação envia `X-Robots-Tag: noindex, nofollow, noarchive`, publica meta `robots` equivalente e mantém `robots.txt` com `Disallow: /`. Isso é uma política separada do `robots.txt` da landing page.
 
@@ -17,17 +17,17 @@ O host `app.eduassets.tech` é operacional e não deve aparecer na busca. O fron
 
 ```bash
 npm ci
-npm run check
+npm run typecheck
+npm test
 npm run build
-test -s dist/robots.txt
-test -s dist/sitemap.xml
-test -s dist/sitemap-0.xml
-grep -Fq 'canonical' dist/index.html
-grep -Fq 'hreflang="en"' dist/index.html
-grep -Fq 'og:image' dist/index.html
+test -s build/client/robots.txt
+test -s build/client/sitemap.xml
+grep -Fq 'canonical' build/client/index.html
+grep -Fq 'hreflang="en"' build/client/index.html
+grep -Fq 'og:image' build/client/index.html
 ```
 
-O sitemap gerado pelo Astro pode conter as rotas públicas de artigos quando a coleção tiver conteúdo. Não adicione rotas autenticadas, a aplicação ou a API ao sitemap institucional.
+A saída publicada no Cloudflare Pages é `build/client`. O sitemap contém só as páginas listadas em `src/shared/config/pages.ts` (landing e políticas, em PT e EN). Não adicione rotas autenticadas, a aplicação ou a API ao sitemap institucional.
 
 ## Google Search Console
 

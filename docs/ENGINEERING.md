@@ -1,90 +1,113 @@
 # eduassets-site — Engineering notes
 
-Public landing page, articles, and an integrated documentation reader for eduAssets. This repository is independent from the application at [edu-assets/app-eduassets](https://github.com/edu-assets/app-eduassets): it does not share application code, state, components, or translation files.
+Public landing page and integrated documentation reader for eduAssets. This repository is independent from the application at [edu-assets/app-eduassets](https://github.com/edu-assets/app-eduassets): it does not share application code, state, components, or translation files.
 
 ## Domains
 
 | Domain | Role |
 |---|---|
-| `eduassets.tech` | This site (landing page and `/articles/`). `www` redirects to the apex. |
+| `eduassets.tech` | This site (landing page and legal pages). `www` redirects to the apex. |
 | `app.eduassets.tech` | Interactive application, Guest Mode by default; served with `X-Robots-Tag: noindex`. |
 | `api.eduassets.tech` | Backend API; this site does not call it. |
 | `docs.eduassets.tech` | Public Markdown source fetched by the site reader. |
 
-The site does not call the application API. The documentation reader fetches public Markdown from `https://docs.eduassets.tech`; `vercel.json` must allow this host in CSP `connect-src`. The frontend and backend CORS policies do not use this site as an API client.
+The site does not call the application API. The documentation reader fetches public Markdown from `https://docs.eduassets.tech`, which the CSP allows in `connect-src` (`scripts/csp.ts`). The frontend and backend CORS policies do not use this site as an API client.
 
 ## Stack
 
-Astro static output, strict TypeScript, plain CSS, and MDX. Browser JavaScript is limited to interactions that require it, including the documentation reader.
+React 19, React Router in framework mode, Vite, strict TypeScript and Tailwind CSS v4. `react-router.config.ts` sets `ssr: false` and prerenders every public URL to `<path>/index.html`, so the host serves plain static files. React hydrates the page for the interactive parts: theme, language, tabs, menu, consent, video controls and the documentation reader.
 
 ## Structure
 
+The source follows Feature-Sliced layers. A layer imports only from the layers below it; `src/architecture.test.ts` enforces this.
+
 ```text
 src/
-  pages/                         routes (/, /en/, /articles/, 404)
-  layouts/                       BaseLayout: SEO, canonical, hreflang, Open Graph, JSON-LD
-  features/landing/              landing sections
-  features/landing/sections/Docs.astro       documentation section and dialog shell
-  features/landing/sections/docs-modal.ts    client reader: load, search, TOC, links, sanitization
-  features/articles/             article-specific components
-  shared/components/              reusable components
-  core/config/site.ts             site, app, repository, and docs URLs
-  features/landing/content/       typed PT-BR/EN copy and documentation catalog
-  styles/components/docs-modal.css reader layout and responsive states
-  content/articles/               locale/slug MDX collection
-  styles/                          base, component, and layout styles
-scripts/sync-tokens.mjs
+  app/            root layout, routes, SEO (meta, JSON-LD, sitemap), global styles
+  pages/          home, legal pages, 404
+  widgets/        page sections: hero, project, flow, features, access, rfid, tech, docs, closing, header, footer
+  features/       docs-reader, cookie-consent, theme-toggle, language-switch
+  shared/
+    config/       site URLs and the list of public pages
+    content/      typed PT-BR/EN copy (types.ts, pt-br.ts, en.ts)
+    i18n/         interface strings
+    ui/           Button, Icon, Section, Window, Photo, Wordmark
+    lib/          hooks: reveal, count-up, reduced motion, scroll lock
+    styles/       tokens.css (generated), semantic.css, tech-logos.css
+    assets/       screenshots, photos, videos
+scripts/
+  postbuild.ts            404 page, CSP injection, sitemap
+  csp.ts                  inline-script hashes and the CSP string
+  sync-tokens.mjs         copies the app's design tokens
+  light-screenshots.py    derives light-theme screenshots
+tests/
+  e2e/site.spec.ts        Playwright: routes, CSP, consent, axe, behavior, layout shift
+  serve-static.mjs        static server used by preview and e2e
 ```
 
 Features do not import other features. Landing copy follows the app's UI guidelines: descriptive titles, no marketing superlatives, no invented numbers, and no decorative cards.
 
-## Design tokens
+## Design tokens and styles
 
-`src/styles/base/tokens.css` is generated from the app's `variables.css`:
+`src/shared/styles/tokens.css` is generated from the app's `variables.css`:
 
 ```bash
 npm run sync:tokens                       # expects the app repository next to this repo
 node scripts/sync-tokens.mjs <path>       # or pass the file explicitly
 ```
 
-Run the sync when the app's visual identity changes. If a third consumer appears or tokens drift, promote the tokens to a package.
+`semantic.css` maps the tokens to the roles the site uses (page, band, brand, ink, window chrome) for both themes, and Tailwind reads them through `@theme`. `src/design-tokens.test.ts` rejects raw colors, arbitrary Tailwind values, numeric z-index and inline styles in components, so every color and size comes from a token.
+
+The theme is chosen before first paint by `public/theme-init.js`, which also sets `data-motion` on `<html>`. Entrance and scroll-reveal animations run only while that flag is present and the visitor has not asked for reduced motion; if the page has not hydrated after four seconds, the script removes the flag so content never stays hidden.
 
 ## i18n
 
-The landing page has static PT-BR (`/`) and English (`/en/`) routes. Articles are stored in locale folders; a new language needs a content folder and corresponding routes.
+The site has static PT-BR (`/`) and English (`/en/`) routes, plus the privacy and cookie policies in both languages. `src/shared/config/pages.ts` lists every public URL; the same list drives the prerender, the sitemap and the e2e route tests. A new language needs a content file typed by `LandingContent` and its own entries in that list.
+
+## Build and security headers
+
+`npm run build` prerenders the routes, then `scripts/postbuild.ts`:
+
+- turns the prerendered `/404` into `404.html` and removes the SPA fallback, so unknown URLs get a real 404;
+- hashes every executable inline script and injects a CSP `<meta>` without `unsafe-inline` for scripts;
+- writes `sitemap.xml`.
+
+`public/_headers` adds the headers a meta tag cannot carry (`frame-ancestors`, HSTS, `X-Frame-Options`, cache rules) and the `www` redirect for Cloudflare Pages.
 
 ## Documentation reader
 
-`Docs.astro` renders the bilingual catalog and dialog. Card titles and file paths live in `src/features/landing/content/{pt-br,en}.ts`; `technicalFiles` in `Docs.astro` controls which internal Markdown links remain inside the reader. `docs-modal.ts` fetches canonical files from `DOCS_BASE_URL` (`https://docs.eduassets.tech/docs`), shares in-flight requests and cached documents, renders with Marked, sanitizes HTML with DOMPurify, and builds document search and a table of contents. The dialog is keyboard-operable and uses responsive styles in `docs-modal.css`.
+`src/widgets/docs/DocsSection.tsx` renders the bilingual catalog; card titles and file paths live in `src/shared/content/{pt-br,en}.ts`. The reader in `src/features/docs-reader` is loaded on demand with `React.lazy`. `docs.ts` fetches canonical files from `DOCS_BASE_URL` (`https://docs.eduassets.tech/docs`), shares in-flight requests and cached documents, renders with Marked and sanitizes with DOMPurify into a DOM fragment (no `innerHTML`). `TECHNICAL_FILES` controls which internal Markdown links stay inside the reader. The native `<dialog>` provides search, a table of contents and copy buttons for code, and is keyboard-operable.
 
-The reader is client-side JavaScript, not a zero-JavaScript page. The canonical Markdown remains in `edu-assets/docs-eduassets`; this site does not own another copy. If a document fails to load, the reader reports the error rather than displaying unsanitized content.
+The canonical Markdown remains in `edu-assets/docs-eduassets`; this site does not own another copy. If a document fails to load, the reader reports the error rather than displaying unsanitized content.
 
-## Commands
+## Landing content
 
-```bash
-npm run dev
-npm run check
-npm run build
-npm run sync:tokens
-npm run sync:icons -- <path-to-material-symbols-outlined.woff2>
-```
+Copy lives in `src/shared/content/{pt-br,en}.ts`, typed by `types.ts`; sections only render it. Numbers shown on the page come from the system in use and are not estimates.
 
-`sync:icons` regenerates the local Material Symbols subset. Icons added dynamically by client code must also appear in the generator's explicit list; `content_copy` is included for the reader's generated code-copy buttons.
+### Screenshots
 
-## Landing content and placeholders
-
-Copy lives in `src/features/landing/content/{pt-br,en}.ts` (typed by `types.ts`); sections only render it. Anything not confirmed from the project is a visible `[PLACEHOLDER: ...]` string. Find them with:
+Captures live in `src/shared/assets/screenshots/` in two versions: the dark original (`<name>.webp`) and a light version (`<name>-light.webp`). The page renders both and shows the one that matches the theme. After replacing a dark capture, regenerate the light versions:
 
 ```bash
-grep -rn "PLACEHOLDER" src
+pip install numpy pillow
+python scripts/light-screenshots.py
 ```
 
-### Replacing a screenshot placeholder
-
-Drop the real capture in `src/assets/screenshots/` using a file name listed in that folder's README (`dashboard`, `emprestimos`, `dashboard-historico`, or `controle`). The `Screenshot` component finds it by name and replaces the placeholder. See `docs/ASTRO.md` for where each feature is edited.
+Captures of real system data are taken locally or in Guest Mode, and must not expose personal data beyond the sample accounts.
 
 ### Media accessibility standard
 
-Every informative screenshot and video is rendered in a semantic `<figure>` with a localized `aria-label` on the figure, a concise and specific `alt` on each image (or `aria-label` on the video element), and a visible, localized `<figcaption>`. Informative photos also require a specific image `alt` and localized visible caption. The alt describes the visual information needed to understand the asset; the caption provides its context in the page. Do not repeat the caption verbatim as the alt, add labels to decorative imagery, or expose personal names/account data from sample screenshots. Keep screenshot/video metadata in both `pt-br.ts` and `en.ts`, typed through `Shot`; new screenshots must include `label`, `alt`, and `caption` in both locales.
+Every informative screenshot and video is rendered in a semantic `<figure>` with a concise and specific `alt` on each image (or `aria-label` on the video element) and a visible, localized `<figcaption>`. Informative photos also require a specific image `alt` and localized visible caption. The alt describes the visual information needed to understand the asset; the caption provides its context in the page. Do not repeat the caption verbatim as the alt or add labels to decorative imagery. Keep media metadata in both `pt-br.ts` and `en.ts`; new screenshots must include `label`, `alt`, and `caption` in both locales.
 
-The RFID clip is intentionally silent, autoplaying, and looping without visible controls. Preserve `autoplay muted loop playsinline` unless the product owner explicitly requests a behavior change. Its localized caption describes the visual action; no speech captions are needed because the clip has no audio.
+The hero video is silent, loops, and starts on its own unless the visitor prefers reduced motion; a visible button pauses and resumes it. The RFID clip is silent and starts only when the visitor presses play. Neither has audio, so no speech captions are needed.
+
+## Tests
+
+```bash
+npm run typecheck
+npm test            # architecture, design tokens, CSP, pages, consent
+npm run build
+npm run test:e2e    # starts the preview server on :4173 unless one is running
+```
+
+The static server caches compressed responses in memory; restart it after a new build before running e2e tests locally.
