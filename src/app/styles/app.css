@@ -205,6 +205,85 @@
       min-height: 0;
     }
   }
+
+  /* Blueprint grid that fades out from the media side, so the ground is never a flat fill. */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    mask-image: radial-gradient(ellipse 70% 75% at 72% 45%, black 10%, transparent 75%);
+    opacity: 0.55;
+  }
+
+  /* Brand light behind the video; the video's lower edge dissolves into it. */
+  .hero-glow {
+    inset: -22%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 55%, transparent), transparent);
+    filter: blur(3rem);
+  }
+
+  .hero-media {
+    mask-image: linear-gradient(to bottom, black 72%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+    outline-offset: -1px;
+  }
+
+  .stat-accent {
+    background: linear-gradient(to bottom, var(--brand), color-mix(in srgb, var(--brand) 10%, transparent));
+  }
+
+  .version-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise 0.9s var(--ease-soft) both;
+    }
+    .rise-2 { animation-delay: 0.12s; }
+    .rise-3 { animation-delay: 0.24s; }
+    .rise-4 { animation-delay: 0.36s; }
+    .rise-5 { animation-delay: 0.5s; }
+
+    .hero-glow {
+      animation: glow 7s ease-in-out infinite alternate;
+    }
+
+    .version-dot::after {
+      animation: ping 2.4s var(--ease-soft) infinite;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      opacity: 0.7;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes ping {
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
 }
 
 /* Long-form legal copy (plain HTML from the policy pages). */

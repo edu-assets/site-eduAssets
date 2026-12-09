@@ -128,7 +128,7 @@ export const en: LandingContent = {
       'What is broken?',
       'What was lent and returned recently?'
     ] },
-    solution: { title: 'The solution', text: 'eduAssets centralizes inventory, loans, returns, incidents, permissions and report exports in a web application.', photo: { alt: 'Monitor showing eduAssets on the loan counter of a school library, with bookshelves behind it.', caption: 'eduAssets in use at a school loan counter.' } },
+    solution: { title: 'The solution', text: 'eduAssets centralizes inventory, loans, returns, incidents, permissions and report exports in a web application.', photo: { alt: 'Monitor showing eduAssets on the loan counter of a school library, with bookshelves behind it.', caption: 'eduAssets in use at a state school library.' } },
     scopeTitle: 'What was built',
     scope: [
       { title: 'Frontend', text: 'TypeScript, Vite and feature-first architecture.' },

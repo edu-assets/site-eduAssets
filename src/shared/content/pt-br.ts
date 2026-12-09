@@ -128,7 +128,7 @@ export const ptBr: LandingContent = {
       'O que está quebrado?',
       'O que foi emprestado e devolvido recentemente?'
     ] },
-    solution: { title: 'A solução', text: 'O eduAssets centraliza estoque, empréstimos, devoluções, ocorrências, permissões e exportação de relatórios em uma aplicação web.', photo: { alt: 'Monitor com o eduAssets aberto no balcão de empréstimos de uma biblioteca escolar, com estantes de livros ao fundo.', caption: 'O eduAssets em uso no balcão de empréstimos de uma escola.' } },
+    solution: { title: 'A solução', text: 'O eduAssets centraliza estoque, empréstimos, devoluções, ocorrências, permissões e exportação de relatórios em uma aplicação web.', photo: { alt: 'Monitor com o eduAssets aberto no balcão de empréstimos de uma biblioteca escolar, com estantes de livros ao fundo.', caption: 'O eduAssets em uso na biblioteca de uma escola estadual.' } },
     scopeTitle: 'O que foi desenvolvido',
     scope: [
       { title: 'Frontend', text: 'TypeScript, Vite e arquitetura feature-first.' },

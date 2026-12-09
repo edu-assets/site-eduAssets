@@ -5,9 +5,8 @@ import { useLocale } from "~/shared/i18n/locale";
 import { ui } from "~/shared/i18n/ui";
 import { useReducedMotion } from "~/shared/lib/useReducedMotion";
 import { Icon } from "~/shared/ui/Icon";
-import { Window } from "~/shared/ui/Window";
 
-// Cropped square so it sits beside the copy instead of towering over it. Ten silent seconds of the system in use at a school's loan counter. It plays only when motion is allowed and
+// Cropped square, lit from behind by a brand glow, with its lower edge dissolving into the page. Ten silent seconds of the system in use at a school's loan counter. It plays only when motion is allowed and
 // always has a pause control (WCAG 2.2.2); the poster is the first frame, so nothing shifts when it starts.
 export function HeroVideo({
   label,
@@ -36,8 +35,9 @@ export function HeroVideo({
   };
 
   return (
-    <Window address="app.eduassets.tech" caption={caption}>
-      <div className="relative">
+    <figure className="relative">
+      <div aria-hidden="true" className="hero-glow absolute z-(--z-below) rounded-full" />
+      <div className="hero-media relative overflow-hidden rounded-xl">
         <video
           ref={ref}
           src={video}
@@ -59,11 +59,12 @@ export function HeroVideo({
           onClick={toggle}
           aria-label={playing ? t.pauseVideo : t.playVideo}
           title={playing ? t.pauseVideo : t.playVideo}
-          className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full bg-band/70 text-band-text backdrop-blur-sm transition-colors duration-400 ease-soft hover:bg-band"
+          className="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full bg-band/70 text-band-text backdrop-blur-sm transition-colors duration-400 ease-soft hover:bg-band"
         >
           <Icon name={playing ? "pause" : "play"} className="size-4" />
         </button>
       </div>
-    </Window>
+      <figcaption className="-mt-6 px-1 text-xs text-muted">{caption}</figcaption>
+    </figure>
   );
 }
