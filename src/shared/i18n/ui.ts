@@ -13,6 +13,15 @@ export const ui = {
       policy: "Política de cookies", reject: "Recusar", accept: "Aceitar", preferences: "Preferências de cookies",
     },
     privacy: "Privacidade", cookies: "Cookies", backHome: "Voltar ao site", portfolio: "Portfólio do autor",
+
+    docs: {
+      close: "Fechar documentação", search: "Buscar em todos os documentos", searchPlaceholder: "Buscar na documentação…",
+      contents: "Documentos", toc: "Nesta página", loading: "Carregando documento…",
+      loadError: "Não foi possível carregar este documento. Verifique sua conexão e tente novamente.",
+      noResults: "Nenhum resultado encontrado.", searchLoading: "Buscando nos documentos…", general: "Geral", technical: "Técnico",
+      source: "Arquivo-fonte", copy: "Copiar código", copied: "Código copiado.", copyFailed: "Não foi possível copiar o código.",
+      openDocs: "Repositório de origem", readDoc: "Ler guia",
+    },
   },
   en: {
     mainNav: "Main navigation", openMenu: "Open menu", closeMenu: "Close menu", skip: "Skip to content",
@@ -25,6 +34,15 @@ export const ui = {
       policy: "Cookie policy", reject: "Decline", accept: "Accept", preferences: "Cookie preferences",
     },
     privacy: "Privacy", cookies: "Cookies", backHome: "Back to the website", portfolio: "Author's portfolio",
+
+    docs: {
+      close: "Close documentation", search: "Search all documents", searchPlaceholder: "Search in documentation…",
+      contents: "Documents", toc: "On this page", loading: "Loading document…",
+      loadError: "Could not load this document. Check your connection and try again.",
+      noResults: "No results found.", searchLoading: "Searching documents…", general: "General", technical: "Technical",
+      source: "Source file", copy: "Copy code", copied: "Code copied.", copyFailed: "Could not copy code.",
+      openDocs: "Source repository", readDoc: "Read guide",
+    },
   },
 } satisfies Record<Locale, unknown>;
 

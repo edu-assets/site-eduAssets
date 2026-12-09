@@ -330,3 +330,171 @@
     }
   }
 }
+
+/* Docs reader: a near-full-screen native dialog and the rendered Markdown inside it. */
+@layer components {
+  .docs-dialog {
+    width: min(84rem, calc(100vw - 2rem));
+    height: calc(100dvh - 2rem);
+    max-width: none;
+    max-height: none;
+  }
+
+  .docs-dialog::backdrop {
+    background: color-mix(in srgb, var(--slate-950) 60%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .doc-prose {
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  .doc-prose > :first-child {
+    margin-top: 1.5rem;
+  }
+
+  .doc-prose h1 {
+    margin-top: 2rem;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.2;
+  }
+
+  .doc-prose h2 {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    scroll-margin-top: 1rem;
+  }
+
+  .doc-prose h3 {
+    margin-top: 1.75rem;
+    font-weight: 600;
+    scroll-margin-top: 1rem;
+  }
+
+  .doc-prose p,
+  .doc-prose ul,
+  .doc-prose ol,
+  .doc-prose table,
+  .doc-prose pre,
+  .doc-prose blockquote {
+    margin-top: 1rem;
+    max-width: 75ch;
+  }
+
+  .doc-prose p,
+  .doc-prose li {
+    color: var(--muted);
+  }
+
+  .doc-prose ul,
+  .doc-prose ol {
+    padding-left: 1.25rem;
+  }
+
+  .doc-prose ul {
+    list-style: disc;
+  }
+
+  .doc-prose ol {
+    list-style: decimal;
+  }
+
+  .doc-prose li + li {
+    margin-top: 0.375rem;
+  }
+
+  .doc-prose strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .doc-prose a {
+    color: var(--brand-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .doc-prose :not(pre) > code {
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+    background: var(--page-alt);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--ink);
+  }
+
+  .doc-prose pre {
+    position: relative;
+    overflow-x: auto;
+    padding: 1rem 3rem 1rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--page-alt);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  .doc-prose blockquote {
+    padding-left: 1rem;
+    border-left: 2px solid var(--brand);
+  }
+
+  .doc-prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .doc-prose th,
+  .doc-prose td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .doc-prose th {
+    font-weight: 600;
+  }
+
+  .doc-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .doc-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    color: var(--muted);
+    transition: color 0.4s var(--ease-soft);
+  }
+
+  .doc-copy:hover {
+    color: var(--ink);
+  }
+
+  .doc-copy svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
