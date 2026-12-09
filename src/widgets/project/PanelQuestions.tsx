@@ -14,7 +14,7 @@ export function PanelQuestions({ title, questions, className = "" }: { title: st
   return (
     <div className={`rounded-lg border border-soft-line bg-soft p-5 md:p-6 ${className}`}>
       <p className="font-semibold">{title}</p>
-      <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+      <ul data-stagger className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
         {questions.map((question, index) => {
           const mark = MARKS[index] ?? MARKS[0]!;
           return (

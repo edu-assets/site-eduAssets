@@ -39,7 +39,7 @@ export function Architecture({ title, scope, className = "" }: { title: string; 
   return (
     <div className={className}>
       <h4 className="font-mono text-xs font-medium tracking-label text-muted uppercase">{title}</h4>
-      <div className="arch-grid mt-5 gap-y-3">
+      <div data-stagger className="arch-grid mt-5 gap-y-3">
         <div className="md:col-start-1 md:row-start-1"><Node item={frontend} icon={ICONS[0]!} /></div>
         <Arrow className="md:col-start-2 md:row-start-1" />
         <div className="md:col-start-3 md:row-start-1"><Node item={api} icon={ICONS[1]!} /></div>
@@ -52,7 +52,7 @@ export function Architecture({ title, scope, className = "" }: { title: string; 
         <Arrow className="md:col-start-2 md:row-start-3" />
         <div className="md:col-start-3 md:row-start-3"><Node item={access} icon={ICONS[3]!} variant="inner" /></div>
       </div>
-      <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-line-strong pt-4 text-sm">
+      <p data-reveal className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-line-strong pt-4 text-sm">
         <span className="flex items-center gap-2 font-mono text-xs font-medium tracking-label text-brand-ink uppercase">
           <Icon name={ICONS[5]!} className="size-4.5" />
           {delivery.title}

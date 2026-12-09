@@ -19,7 +19,7 @@ export function FlowSection() {
   const { effects } = features;
   return (
     <Section id="flow" title={flow.title} lead={flow.lead} band>
-      <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <ol data-stagger className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {flow.steps.map((step, index) => (
           <li key={step.title} className="relative border-t border-band-line pt-6">
             <span aria-hidden="true" className="absolute -top-px left-0 h-0.5 w-10 bg-band-accent" />
@@ -32,12 +32,12 @@ export function FlowSection() {
         ))}
       </ol>
 
-      <div className="mt-16 grid gap-8 rounded-xl border border-band-line bg-band-raised p-6 md:mt-20 md:grid-cols-12 md:p-10">
+      <div data-reveal className="mt-16 grid gap-8 rounded-xl border border-band-line bg-band-raised p-6 md:mt-20 md:grid-cols-12 md:p-10">
         <div className="md:col-span-4">
           <h3 className="text-lg font-semibold">{effects.title}</h3>
           <p className="mt-2 text-sm text-band-muted">{effects.lead}</p>
         </div>
-        <ul className="divide-y divide-band-line md:col-span-8">
+        <ul data-stagger className="divide-y divide-band-line md:col-span-8">
           {effects.items.map((item) => {
             const [from, to] = item.effect.split(" → ");
             return (

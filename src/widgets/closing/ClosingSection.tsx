@@ -20,7 +20,7 @@ export function ClosingSection() {
   return (
     <section id="profile" aria-labelledby="cta-title" className="band bg-band py-20 text-band-text md:py-28">
       <div className="mx-auto grid w-full max-w-wide gap-12 px-5 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <div className="lg:col-span-7">
+        <div data-reveal className="lg:col-span-7">
           <h2 id="cta-title" className="text-2xl font-semibold tracking-tight">{cta.title}</h2>
           <p className="mt-5 max-w-xl text-md text-band-muted">{cta.text}</p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -29,7 +29,7 @@ export function ClosingSection() {
           </div>
         </div>
 
-        <article aria-labelledby="profile-title" className="rounded-xl border border-band-line bg-band-raised p-6 md:p-8 lg:col-span-5">
+        <article data-reveal aria-labelledby="profile-title" className="rounded-xl border border-band-line bg-band-raised p-6 md:p-8 lg:col-span-5">
           <div className="flex items-center gap-4">
             <img src={portrait} width={480} height={480} alt={profile.photoAlt} loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover" />
             <div>

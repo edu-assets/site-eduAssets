@@ -18,7 +18,7 @@ export function ProjectSection() {
       <div className="mt-14 border-t border-line pt-10">
         <h3 className="text-lg font-semibold">{project.challenge.title}</h3>
         <p className="mt-3 max-w-measure text-md text-muted">{project.challenge.text}</p>
-        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
+        <div data-reveal className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
           <Photo
             className="lg:col-span-7"
             src={{ small: cartSmall, large: cartLarge }}

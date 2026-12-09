@@ -41,7 +41,7 @@ export function FeaturesSection() {
 
   return (
     <Section id="features" title={features.title}>
-      <div role="tablist" aria-label={features.title} onKeyDown={onKeyDown} className="mt-10 flex gap-1 overflow-x-auto border-b border-line">
+      <div data-reveal role="tablist" aria-label={features.title} onKeyDown={onKeyDown} className="mt-10 flex gap-1 overflow-x-auto border-b border-line">
         {features.rows.map((row, index) => (
           <button
             key={row.title}
@@ -97,7 +97,7 @@ export function FeaturesSection() {
       <div className="mt-20 border-t border-line pt-10 md:mt-28">
         <h3 className="text-lg font-semibold">{differentials.title}</h3>
         <p className="mt-3 max-w-measure text-md text-muted">{differentials.lead}</p>
-        <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-stagger className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {differentials.items.map((item, index) => (
             <li key={item.title}>
               <p className="flex items-center gap-3 font-semibold">

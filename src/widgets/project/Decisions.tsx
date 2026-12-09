@@ -7,7 +7,7 @@ export function Decisions({ title, decisions }: { title: string; decisions: { ti
   return (
     <div className="mt-20 border-t border-line pt-10 md:mt-28">
       <h3 className="text-lg font-semibold">{title}</h3>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div data-stagger className="mt-6 grid gap-4 md:grid-cols-2">
         {decisions.map((decision, index) => (
           <article key={decision.title} className="rounded-lg border border-line p-5 md:p-6">
             <h4 className="flex items-start gap-3 font-semibold">

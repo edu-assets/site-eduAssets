@@ -18,7 +18,7 @@ export function DocsSection() {
 
   return (
     <Section id="docs" title={docs.title} lead={docs.lead}>
-      <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div data-stagger className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {docs.groups.map((group) => (
           <section key={group.title} aria-label={group.title}>
             <h3 className="border-b border-line pb-3 text-sm font-semibold">{group.title}</h3>

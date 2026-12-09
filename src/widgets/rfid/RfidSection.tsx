@@ -63,7 +63,7 @@ export function RfidSection() {
   const { rfid } = useContent();
   return (
     <Section id="rfid" title={rfid.title} lead={rfid.lead}>
-      <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div data-reveal className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
           <ReaderVideo alt={rfid.video.alt} caption={rfid.video.caption} />
         </div>
@@ -83,7 +83,7 @@ export function RfidSection() {
           </p>
         </div>
       </div>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <div data-stagger className="mt-10 grid gap-6 md:grid-cols-2">
         <Photo src={{ small: hardwareSmall, large: hardwareLarge }} width={1600} height={720} sizes="(min-width: 900px) 50vw, 100vw" alt={rfid.photos[0].alt} caption={rfid.photos[0].caption} />
         <Photo src={{ small: benchSmall, large: benchLarge }} width={1600} height={720} sizes="(min-width: 900px) 50vw, 100vw" alt={rfid.photos[1].alt} caption={rfid.photos[1].caption} />
       </div>

@@ -11,7 +11,7 @@ export function AccessSection() {
   return (
     <Section id="access" title={access.title} lead={access.lead} className="bg-page-alt">
       <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
-        <ol className="grid gap-3 lg:col-span-7">
+        <ol data-stagger className="grid gap-3 lg:col-span-7">
           {access.levels.map((level, index) => (
             <li key={level.name} className="flex gap-4 rounded-lg border border-line bg-surface p-5 md:gap-5 md:p-6">
               <span className="flex flex-col items-center gap-2">
@@ -25,7 +25,7 @@ export function AccessSection() {
             </li>
           ))}
         </ol>
-        <div className="band rounded-xl bg-band p-6 text-band-text md:p-8 lg:col-span-5">
+        <div data-reveal className="band rounded-xl bg-band p-6 text-band-text md:p-8 lg:col-span-5">
           <h3 className="flex items-center gap-3 text-lg font-semibold">
             <Icon name="shield" className="size-5 text-band-accent" />
             {access.securityTitle}

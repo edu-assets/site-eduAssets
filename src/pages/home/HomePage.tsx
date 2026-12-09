@@ -1,3 +1,4 @@
+import { useReveal } from "~/shared/lib/useReveal";
 import { AccessSection } from "~/widgets/access/AccessSection";
 import { ClosingSection } from "~/widgets/closing/ClosingSection";
 import { DocsSection } from "~/widgets/docs/DocsSection";
@@ -13,6 +14,7 @@ import { TechSection } from "~/widgets/tech/TechSection";
 // Ground rhythm: page → page → band (flow) → page (features) → page-alt (access) → page (RFID) → band (stack) →
 // page (docs) → band (closing + footer).
 export function HomePage() {
+  useReveal();
   return (
     <>
       <SiteHeader />

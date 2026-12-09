@@ -11,7 +11,7 @@ export function TechSection() {
   const { tech } = useContent();
   return (
     <Section id="tech" title={tech.title} band>
-      <dl className="mt-10 border-b border-band-line">
+      <dl data-stagger className="mt-10 border-b border-band-line">
         {tech.groups.map((group) => (
           <div key={group.area} className="grid gap-3 border-t border-band-line py-5 md:grid-cols-12 md:items-center md:gap-8">
             <dt className="font-mono text-xs tracking-label text-band-muted uppercase md:col-span-3">{group.area}</dt>

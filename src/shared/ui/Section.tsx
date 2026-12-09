@@ -15,7 +15,7 @@ export function Section({ id, title, lead, band = false, children, className = "
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`${tone} py-20 md:py-28 ${className}`}>
       <div className="mx-auto w-full max-w-wide px-5 md:px-8">
-        <header className="max-w-2xl">
+        <header data-reveal className="max-w-2xl">
           <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">
             {title}
           </h2>

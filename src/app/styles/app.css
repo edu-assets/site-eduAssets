@@ -498,3 +498,61 @@
     stroke-linejoin: round;
   }
 }
+
+/* Scroll reveal (shared/lib/useReveal.ts). Only with JS (html[data-motion], set by theme-init.js) and only when
+   motion is allowed; transitions, so a block caught mid-way simply settles. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal],
+    [data-stagger] > * {
+      transition:
+        opacity 0.8s var(--ease-soft),
+        transform 0.8s var(--ease-soft);
+    }
+
+    html[data-motion] [data-reveal]:not([data-shown]),
+    html[data-motion] [data-stagger]:not([data-shown]) > * {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+
+    [data-stagger] > :nth-child(2) { transition-delay: 70ms; }
+    [data-stagger] > :nth-child(3) { transition-delay: 140ms; }
+    [data-stagger] > :nth-child(4) { transition-delay: 210ms; }
+    [data-stagger] > :nth-child(5) { transition-delay: 280ms; }
+    [data-stagger] > :nth-child(6) { transition-delay: 350ms; }
+    [data-stagger] > :nth-child(n + 7) { transition-delay: 420ms; }
+
+    [role="tabpanel"]:not([hidden]) {
+      animation: panel-in 0.5s var(--ease-soft);
+    }
+
+    .docs-dialog[open] {
+      animation: dialog-in 0.35s var(--ease-soft);
+    }
+
+    .docs-dialog[open]::backdrop {
+      animation: fade-in 0.35s var(--ease-soft);
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.985);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
