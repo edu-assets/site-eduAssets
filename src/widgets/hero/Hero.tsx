@@ -20,24 +20,26 @@ function Stat({ value, label, index }: { value: string; label: string; index: nu
 }
 
 // Leads with proof: the product name, where it runs, and three numbers from real use, under soft brand
-// light. Fills the first viewport (minus the header); on phones the copy and the primary action come first.
+// light. Fills the first viewport (minus the header). On phones the copy column dissolves (`contents`) so
+// the video sits right under the title, followed by the numbers and the actions; from md the copy is one
+// column beside the video and the `order-*` classes only keep its own children in sequence.
 export function Hero() {
   const c = useContent();
   const { hero } = c;
   return (
     <section aria-labelledby="hero-title" className="hero relative isolate overflow-hidden">
       <div aria-hidden="true" className="hero-ground absolute inset-0 z-(--z-below)" />
-      <div className="mx-auto grid w-full max-w-wide gap-12 px-5 md:grid-cols-12 md:items-center md:gap-8 md:px-8">
-        <div className="hero-copy flex flex-col justify-center pt-14 md:col-span-7 md:pt-0 md:pr-8">
-          <h1 id="hero-title" className="rise max-w-2xl text-2xl font-semibold tracking-tight">
+      <div className="mx-auto grid w-full max-w-wide px-5 pt-8 pb-14 md:grid-cols-12 md:items-center md:gap-8 md:px-8 md:py-0">
+        <div className="hero-copy contents md:col-span-7 md:flex md:flex-col md:justify-center md:pr-8">
+          <h1 id="hero-title" className="rise order-1 max-w-2xl text-xl font-semibold tracking-tight md:text-2xl">
             <span className="text-brand-ink">eduAssets</span>, {hero.title}
           </h1>
-          <dl className="rise rise-2 mt-10 grid max-w-2xl grid-cols-3 gap-4 sm:gap-8">
+          <dl className="rise rise-2 order-3 mt-8 grid max-w-2xl grid-cols-3 gap-4 sm:gap-8 md:mt-10">
             {hero.stats.map((stat, index) => (
               <Stat key={stat.label} value={stat.value} label={stat.label} index={index} />
             ))}
           </dl>
-          <div className="rise rise-3 mt-10 flex flex-wrap gap-3">
+          <div className="rise rise-3 order-4 mt-8 flex flex-wrap gap-3 md:mt-10">
             <ButtonLink href={APP_URL} external trailing="arrowRight">
               {hero.primary}
             </ButtonLink>
@@ -45,12 +47,12 @@ export function Hero() {
               {hero.secondary}
             </ButtonLink>
           </div>
-          <p className="rise rise-4 mt-5 text-sm text-muted">
+          <p className="rise rise-4 order-5 mt-5 text-sm text-muted">
             {hero.note}
             <span className="mt-1 block font-mono text-xs font-medium text-brand-ink">{hero.version}</span>
           </p>
         </div>
-        <div className="rise rise-5 pb-16 md:col-span-5 md:py-12">
+        <div className="rise rise-5 order-2 mx-auto mt-6 w-full max-w-64 sm:max-w-80 md:col-span-5 md:mx-0 md:mt-0 md:max-w-none md:py-12">
           <HeroVideo label={c.project.solution.photo.alt} caption={c.project.solution.photo.caption} />
         </div>
       </div>
