@@ -192,17 +192,10 @@
 
 /* Hero geometry: sizes that depend on the viewport and the header height. */
 @layer components {
-  .hero > div {
-    min-height: calc(100svh - var(--header-h));
-  }
-
-  .hero-copy {
-    min-height: calc(100svh - var(--header-h));
-  }
-
+  /* Phones stack copy then video at their own height; from md the hero fills the first viewport. */
   @media (min-width: 900px) {
-    .hero-copy {
-      min-height: 0;
+    .hero > div {
+      min-height: calc(100svh - var(--header-h));
     }
   }
 
@@ -554,5 +547,56 @@
     from {
       opacity: 0;
     }
+  }
+}
+
+/* Scrollbars follow the theme through the semantic roles: a rounded thumb from the muted ink on a clear track,
+   brand blue while dragged. WebKit/Blink draw the pill; Firefox gets the standard properties. */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--muted) 45%, transparent);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--brand);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+    }
+  }
+}
+
+/* Full-screen screenshot viewer on phones (widgets/features/Screenshot.tsx). */
+@layer components {
+  .shot-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+  }
+
+  .shot-dialog::backdrop {
+    background: var(--page);
   }
 }
