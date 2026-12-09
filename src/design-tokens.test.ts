@@ -20,7 +20,8 @@ const PALETTE = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|gree
 const RULES: [string, RegExp, "css" | "tsx" | "all"][] = [
   ["raw color", /#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch)\(/, "css"],
   ["arbitrary Tailwind value", /(?:^|[\s"'`])!?-?[a-z][\w:-]*-\[[^\]]+\]/, "tsx"],
-  ["default Tailwind palette", new RegExp(`\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|divide|shadow)-(?:${PALETTE})(?:-\d{2,3})?\b`), "tsx"],
+  // String.raw keeps the backslashes: in a plain template literal `\b` is a backspace and `\d` is "d".
+  ["default Tailwind palette", new RegExp(String.raw`\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|divide|shadow)-(?:${PALETTE})(?:-\d{2,3})?\b`), "tsx"],
   ["numeric z-index", /\bz-\d|z-index:\s*-?\d/, "all"],
   ["inline style", /\bstyle=\{/, "tsx"],
 ];
