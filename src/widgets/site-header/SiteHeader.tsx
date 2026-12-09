@@ -9,7 +9,7 @@ import { ui } from "~/shared/i18n/ui";
 import { lockScroll, unlockScroll } from "~/shared/lib/scrollLock";
 import { ButtonLink } from "~/shared/ui/Button";
 import { Icon } from "~/shared/ui/Icon";
-import { Wordmark } from "~/shared/ui/Wordmark";
+import { NavIcon } from "~/shared/ui/NavIcon";
 
 const CONTROL = "text-muted hover:bg-soft hover:text-ink";
 
@@ -74,7 +74,7 @@ export function SiteHeader() {
         </a>
         <div className="mx-auto flex h-full w-full max-w-wide items-center gap-8 px-5 md:px-8">
           <a href={home} aria-label={t.home} className="shrink-0">
-            <Wordmark className="h-6 w-auto" />
+            <NavIcon />
           </a>
           <nav aria-label={t.mainNav} className="hidden lg:block">
             <ul className="flex items-center gap-7 text-sm">

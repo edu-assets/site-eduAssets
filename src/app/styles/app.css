@@ -225,6 +225,43 @@
 
   /* Logo inside the hero title: sits on the text baseline at the height of the letters, lit by a brand glow
      (stronger on the dark ground). The ::after sweep is clipped to the logo's own shape by its mask. */
+  /* Header product icon: gradient art plus a soft brand glow so it does not read flat next to the type; lifts on hover. */
+  .nav-icon {
+    display: block;
+    filter: drop-shadow(0 0.25rem 0.6rem color-mix(in srgb, var(--brand) 30%, transparent));
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  [data-theme="dark"] .nav-icon {
+    filter: drop-shadow(0 0 0.7rem color-mix(in srgb, var(--brand) 55%, transparent));
+  }
+
+  .nav-icon-dark,
+  [data-theme="dark"] .nav-icon-light {
+    display: none;
+  }
+
+  [data-theme="dark"] .nav-icon-dark {
+    display: block;
+  }
+
+  a:hover > .nav-icon,
+  a:focus-visible > .nav-icon {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0.35rem 0.9rem color-mix(in srgb, var(--brand) 45%, transparent));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-icon {
+      transition: none;
+    }
+
+    a:hover > .nav-icon,
+    a:focus-visible > .nav-icon {
+      transform: none;
+    }
+  }
+
   .hero-logo {
     position: relative;
     display: inline-block;
