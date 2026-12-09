@@ -206,14 +206,11 @@
     }
   }
 
-  /* Blueprint grid that fades out from the media side, so the ground is never a flat fill. */
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, var(--line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: 3rem 3rem;
-    mask-image: radial-gradient(ellipse 70% 75% at 72% 45%, black 10%, transparent 75%);
-    opacity: 0.55;
+  /* Two soft brand washes, one behind the video and one from the top-left corner, so the ground is never flat. */
+  .hero-ground {
+    background:
+      radial-gradient(ellipse 55% 70% at 78% 48%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+      radial-gradient(ellipse 45% 55% at 0% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 70%);
   }
 
   /* Brand light behind the video; the video's lower edge dissolves into it. */
@@ -233,14 +230,6 @@
     background: linear-gradient(to bottom, var(--brand), color-mix(in srgb, var(--brand) 10%, transparent));
   }
 
-  .version-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: inherit;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .rise {
       animation: rise 0.9s var(--ease-soft) both;
@@ -252,10 +241,6 @@
 
     .hero-glow {
       animation: glow 7s ease-in-out infinite alternate;
-    }
-
-    .version-dot::after {
-      animation: ping 2.4s var(--ease-soft) infinite;
     }
   }
 
@@ -274,14 +259,6 @@
     to {
       opacity: 1;
       transform: scale(1.04);
-    }
-  }
-
-  @keyframes ping {
-    75%,
-    100% {
-      opacity: 0;
-      transform: scale(2.6);
     }
   }
 }
