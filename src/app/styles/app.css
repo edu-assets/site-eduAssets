@@ -223,6 +223,46 @@
     background: linear-gradient(to bottom, var(--brand), color-mix(in srgb, var(--brand) 10%, transparent));
   }
 
+  /* Logo inside the hero title: sits on the text baseline at the height of the letters, lit by a brand glow
+     (stronger on the dark ground). The ::after sweep is clipped to the logo's own shape by its mask. */
+  .hero-logo {
+    position: relative;
+    display: inline-block;
+    height: 0.8em;
+    vertical-align: baseline;
+    filter: drop-shadow(0 0.12em 0.5em color-mix(in srgb, var(--brand) 28%, transparent));
+  }
+
+  .hero-logo img {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
+
+  .hero-logo-dark,
+  [data-theme="dark"] .hero-logo-light {
+    display: none !important;
+  }
+
+  [data-theme="dark"] .hero-logo-dark {
+    display: block !important;
+  }
+
+  [data-theme="dark"] .hero-logo {
+    filter: drop-shadow(0 0 0.35em color-mix(in srgb, var(--brand) 75%, transparent));
+  }
+
+  .hero-logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--text-on-primary) 85%, transparent) 50%, transparent 62%) 110% 0 / 260% 100% no-repeat;
+    -webkit-mask: url("../../shared/assets/brand/hero-logo-dark.webp") center / 100% 100% no-repeat;
+    mask: url("../../shared/assets/brand/hero-logo-dark.webp") center / 100% 100% no-repeat;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .rise {
       animation: rise 0.9s var(--ease-soft) both;
@@ -234,6 +274,21 @@
 
     .hero-glow {
       animation: glow 7s ease-in-out infinite alternate;
+    }
+
+    .hero-logo::after {
+      animation: sheen 1.6s ease-in-out 1s;
+    }
+  }
+
+  @keyframes sheen {
+    from {
+      opacity: 1;
+      background-position: 110% 0;
+    }
+    to {
+      opacity: 1;
+      background-position: -10% 0;
     }
   }
 

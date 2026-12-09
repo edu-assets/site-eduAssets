@@ -3,6 +3,7 @@ import { useContent } from "~/shared/content";
 import { HTML_LANG, useLocale } from "~/shared/i18n/locale";
 import { useCountUp } from "~/shared/lib/useCountUp";
 import { ButtonLink } from "~/shared/ui/Button";
+import { HeroLogo } from "./HeroLogo";
 import { HeroVideo } from "./HeroVideo";
 
 function Stat({ value, label, index }: { value: string; label: string; index: number }) {
@@ -32,7 +33,7 @@ export function Hero() {
       <div className="mx-auto grid w-full max-w-wide px-5 pt-8 pb-14 md:grid-cols-12 md:items-center md:gap-8 md:px-8 md:py-0">
         <div className="hero-copy contents md:col-span-7 md:flex md:flex-col md:justify-center md:pr-8">
           <h1 id="hero-title" className="rise order-1 max-w-2xl text-xl font-semibold tracking-tight md:text-2xl">
-            <span className="text-brand-ink">eduAssets</span>, {hero.title}
+            <HeroLogo />, {hero.title}
           </h1>
           <dl className="rise rise-2 order-3 mt-8 grid max-w-2xl grid-cols-3 gap-4 sm:gap-8 md:mt-10">
             {hero.stats.map((stat, index) => (
