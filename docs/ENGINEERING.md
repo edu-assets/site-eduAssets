@@ -72,7 +72,7 @@ The site has static PT-BR (`/`) and English (`/en/`) routes, plus the privacy an
 - hashes every executable inline script and injects a CSP `<meta>` without `unsafe-inline` for scripts;
 - writes `sitemap.xml`.
 
-`public/_headers` adds the headers a meta tag cannot carry (`frame-ancestors`, HSTS, `X-Frame-Options`, cache rules) and the `www` redirect for Cloudflare Pages.
+`public/_headers` adds the headers a meta tag cannot carry (`frame-ancestors`, HSTS, `X-Frame-Options`, cache rules) and the `www` redirect. `wrangler.jsonc` deploys `build/client` as Worker static assets, with `404.html` as the not-found page and automatic trailing slashes.
 
 ## Documentation reader
 

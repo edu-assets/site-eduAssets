@@ -27,7 +27,7 @@ grep -Fq 'hreflang="en"' build/client/index.html
 grep -Fq 'og:image' build/client/index.html
 ```
 
-A saída publicada no Cloudflare Pages é `build/client`. O sitemap contém só as páginas listadas em `src/shared/config/pages.ts` (landing e políticas, em PT e EN). Não adicione rotas autenticadas, a aplicação ou a API ao sitemap institucional.
+A saída publicada é `build/client`, enviada como assets estáticos de um Worker da Cloudflare (`wrangler.jsonc`, deploy com `npx wrangler deploy`). O sitemap contém só as páginas listadas em `src/shared/config/pages.ts` (landing e políticas, em PT e EN). Não adicione rotas autenticadas, a aplicação ou a API ao sitemap institucional.
 
 ## Google Search Console
 
@@ -58,4 +58,4 @@ Eventos úteis, sem coletar dados pessoais:
 
 ## O que permanece externo
 
-DNS, redirects HTTP/HTTPS, Cloudflare Pages, regras de cache, Search Console, Bing Webmaster Tools e qualquer configuração de analytics precisam ser verificados na plataforma correspondente. Não inclua credenciais, tokens, dados internos ou documentos operacionais privados em `public/`.
+DNS, redirects HTTP/HTTPS, o Worker na Cloudflare, regras de cache, Search Console, Bing Webmaster Tools e qualquer configuração de analytics precisam ser verificados na plataforma correspondente. Não inclua credenciais, tokens, dados internos ou documentos operacionais privados em `public/`.

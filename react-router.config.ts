@@ -6,7 +6,7 @@ import { finalizeBuild } from "./scripts/postbuild";
 export default {
   appDirectory: "src/app",
   ssr: false,
-  // Every public URL is prerendered to `<path>/index.html`; Cloudflare Pages serves it at `<path>/`.
+  // Every public URL is prerendered to `<path>/index.html`; the Cloudflare Worker serves it at `<path>/` (wrangler.jsonc).
   prerender: [...PAGES.map((page) => page.path), "/404"],
   async buildEnd({ reactRouterConfig }) {
     await finalizeBuild(join(reactRouterConfig.buildDirectory, "client"));
