@@ -7,6 +7,7 @@ import { Wordmark } from "~/shared/ui/Wordmark";
 
 const LINK = "transition-colors duration-400 ease-soft hover:text-band-text";
 
+// The privacy policy points readers to the email shown here: keep it in the footer.
 export function SiteFooter() {
   const locale = useLocale();
   const t = ui[locale];
@@ -22,6 +23,7 @@ export function SiteFooter() {
           <li><a className={LINK} href={pagePath("privacy", locale)}>{t.privacy}</a></li>
           <li><a className={LINK} href={pagePath("cookies", locale)}>{t.cookies}</a></li>
           <li><ConsentPreferencesButton className={LINK} /></li>
+          <li><a className={LINK} href={`mailto:${footer.contact}`}>{footer.contact}</a></li>
         </ul>
       </div>
     </footer>
