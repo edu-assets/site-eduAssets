@@ -202,10 +202,8 @@ export const ptBr: LandingContent = {
     secondary: 'Ver código no GitHub',
   },
   profile: {
-    title: 'Sobre o autor',
-    lead: 'Desenvolvedor, técnico em informática e estudante de Engenharia da Computação.',
+    lead: 'Sou desenvolvedor, técnico em informática e estudante de Engenharia da Computação.',
     name: 'Thiago da Silva',
-    role: 'Desenvolvedor · Técnico em informática · Estudante de Engenharia da Computação',
     location: 'São Paulo, Brasil',
     photoAlt: 'Retrato de Thiago da Silva usando óculos, camisa azul-escura e jaqueta clara.',
     github: 'https://github.com/dasilva-thiago'

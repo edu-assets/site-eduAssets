@@ -8,7 +8,7 @@ import { Icon, type IconName } from "~/shared/ui/Icon";
 
 const LINK = "inline-flex size-10 items-center justify-center rounded-full border border-band-line text-band-muted transition-colors duration-400 ease-soft hover:border-band-text hover:text-band-text";
 
-// The last call to open the system and the person behind it, on one ink-blue band that runs into the footer.
+// The last call to open the system and the person who built it, in the first person, on one ink-blue band that runs into the footer.
 export function ClosingSection() {
   const { cta, profile } = useContent();
   const t = ui[useLocale()];
@@ -30,18 +30,17 @@ export function ClosingSection() {
         </div>
 
         <article aria-labelledby="profile-title" className="rounded-xl border border-band-line bg-band-raised p-6 md:p-8 lg:col-span-5">
-          <h3 id="profile-title" className="font-mono text-xs tracking-label text-band-accent uppercase">{profile.title}</h3>
-          <div className="mt-5 flex items-center gap-4">
+          <div className="flex items-center gap-4">
             <img src={portrait} width={480} height={480} alt={profile.photoAlt} loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover" />
             <div>
-              <p className="text-lg font-semibold">{profile.name}</p>
+              <h3 id="profile-title" className="text-lg font-semibold">{profile.name}</h3>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-band-muted">
                 <Icon name="mapPin" className="size-4" />
                 {profile.location}
               </p>
             </div>
           </div>
-          <p className="mt-5 text-sm text-band-muted">{profile.role}</p>
+          <p className="mt-5 text-sm text-band-muted">{profile.lead}</p>
           <div className="mt-6 flex flex-wrap items-center gap-2">
             {social.map((item) => (
               <a

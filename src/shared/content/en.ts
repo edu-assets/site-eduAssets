@@ -202,10 +202,8 @@ export const en: LandingContent = {
     secondary: 'View code on GitHub',
   },
   profile: {
-    title: 'About the author',
-    lead: 'Developer, IT technician and Computer Engineering student.',
+    lead: "I'm a developer, IT technician and Computer Engineering student.",
     name: 'Thiago da Silva',
-    role: 'Developer · IT technician · Computer Engineering student',
     location: 'São Paulo, Brazil',
     photoAlt: 'Portrait of Thiago da Silva wearing glasses, a dark blue shirt and a light jacket.',
     github: 'https://github.com/dasilva-thiago'

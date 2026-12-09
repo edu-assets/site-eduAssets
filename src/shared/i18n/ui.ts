@@ -12,7 +12,7 @@ export const ui = {
       text: "Com o seu aceite, usamos o Google Analytics para entender, de forma agregada, como o site é visitado. Sem aceite, nenhum script do Google é carregado.",
       policy: "Política de cookies", reject: "Recusar", accept: "Aceitar", preferences: "Preferências de cookies",
     },
-    privacy: "Privacidade", cookies: "Cookies", backHome: "Voltar ao site", portfolio: "Portfólio do autor",
+    privacy: "Privacidade", cookies: "Cookies", backHome: "Voltar ao site", portfolio: "Meu portfólio",
 
     docs: {
       close: "Fechar documentação", search: "Buscar em todos os documentos", searchPlaceholder: "Buscar na documentação…",
@@ -33,7 +33,7 @@ export const ui = {
       text: "With your consent, we use Google Analytics to understand, in aggregate, how the site is visited. Without consent, no Google script is loaded.",
       policy: "Cookie policy", reject: "Decline", accept: "Accept", preferences: "Cookie preferences",
     },
-    privacy: "Privacy", cookies: "Cookies", backHome: "Back to the website", portfolio: "Author's portfolio",
+    privacy: "Privacy", cookies: "Cookies", backHome: "Back to the website", portfolio: "My portfolio",
 
     docs: {
       close: "Close documentation", search: "Search all documents", searchPlaceholder: "Search in documentation…",

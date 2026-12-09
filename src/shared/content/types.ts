@@ -35,10 +35,8 @@ export interface LandingContent {
   docs: { title: string; lead: string; groups: { title: string; items: { icon: string; title: string; file: string }[] }[] };
   cta: { title: string; text: string; primary: string; secondary: string };
   profile: {
-    title: string;
     lead: string;
     name: string;
-    role: string;
     location: string;
     photoAlt: string;
     github: string;

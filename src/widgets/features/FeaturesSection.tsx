@@ -1,17 +1,21 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import controle from "~/shared/assets/screenshots/controle.webp";
+import controleLight from "~/shared/assets/screenshots/controle-light.webp";
 import dashboard from "~/shared/assets/screenshots/dashboard.webp";
+import dashboardLight from "~/shared/assets/screenshots/dashboard-light.webp";
 import emprestimos from "~/shared/assets/screenshots/emprestimos.webp";
+import emprestimosLight from "~/shared/assets/screenshots/emprestimos-light.webp";
 import { useContent } from "~/shared/content";
 import { Icon, type IconName } from "~/shared/ui/Icon";
 import { Section } from "~/shared/ui/Section";
 import { Window } from "~/shared/ui/Window";
 
-// Screenshots by content key, with their intrinsic size so the frame is reserved before they load.
-const SHOTS: Record<string, { src: string; width: number; height: number }> = {
-  emprestimos: { src: emprestimos, width: 1344, height: 629 },
-  dashboard: { src: dashboard, width: 1107, height: 644 },
-  controle: { src: controle, width: 1352, height: 690 },
+// Screenshots by content key, with their intrinsic size so the frame is reserved before they load. The app is
+// captured in dark; the light files are derived from them by scripts/light-screenshots.py, and each theme shows its own.
+const SHOTS: Record<string, { dark: string; light: string; width: number; height: number }> = {
+  emprestimos: { dark: emprestimos, light: emprestimosLight, width: 1344, height: 629 },
+  dashboard: { dark: dashboard, light: dashboardLight, width: 1107, height: 644 },
+  controle: { dark: controle, light: controleLight, width: 1352, height: 690 },
 };
 
 // Content order (pt/en): Guest Mode, backend permissions, consistent stock, optional RFID, export, two languages.
@@ -82,7 +86,8 @@ export function FeaturesSection() {
             </div>
             {shot && (
               <Window address="app.eduassets.tech" caption={row.shot.caption} className="mt-8">
-                <img src={shot.src} width={shot.width} height={shot.height} alt={row.shot.alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+                <img src={shot.light} width={shot.width} height={shot.height} alt={row.shot.alt} loading="lazy" decoding="async" className="block h-auto w-full dark:hidden" />
+                <img src={shot.dark} width={shot.width} height={shot.height} alt={row.shot.alt} loading="lazy" decoding="async" className="hidden h-auto w-full dark:block" />
               </Window>
             )}
           </div>
