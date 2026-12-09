@@ -9,8 +9,8 @@ export const en: LandingContent = {
     title: 'a system in use at a state school',
     stats: [
       { value: '195', label: 'devices tracked' },
-      { value: '286+', label: 'tickets handled' },
-      { value: '1,971+', label: 'devices lent' }
+      { value: '309+', label: 'tickets handled' },
+      { value: '2,107+', label: 'devices lent' }
     ],
     primary: 'Open the system',
     secondary: 'View code on GitHub',

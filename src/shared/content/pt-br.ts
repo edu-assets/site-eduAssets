@@ -9,8 +9,8 @@ export const ptBr: LandingContent = {
     title: 'sistema em uso em uma escola estadual',
     stats: [
       { value: '195', label: 'equipamentos controlados' },
-      { value: '+286', label: 'chamados atendidos' },
-      { value: '+1.971', label: 'equipamentos emprestados' }
+      { value: '+309', label: 'chamados atendidos' },
+      { value: '+2.107', label: 'equipamentos emprestados' }
     ],
     primary: 'Acessar o sistema',
     secondary: 'Ver código no GitHub',
