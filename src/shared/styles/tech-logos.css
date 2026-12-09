@@ -1,0 +1,17 @@
+/* Third-party brand colors for the stack logos. The only file allowed to hold raw hex outside the tokens.
+   The stack sits on the navy band in both themes, so dark marks use their light variants. */
+.tech-stack__logo--typescript { color: #3178c6; }
+.tech-stack__logo--vite { color: #646cff; }
+.tech-stack__logo--css { color: #8f5bd6; }
+.tech-stack__logo--nodedotjs { color: #5fa04e; }
+.tech-stack__logo--express { color: #f5f5f5; }
+.tech-stack__logo--prisma { color: #d5deea; }
+.tech-stack__logo--zod { color: #5c87d6; }
+.tech-stack__logo--postgresql { color: #6b8ff0; }
+.tech-stack__logo--neon { color: #00e599; }
+.tech-stack__logo--python { color: #4b8bc6; }
+.tech-stack__logo--raspberrypi { color: #e0335f; }
+.tech-stack__logo--arduino { color: #00979d; }
+.tech-stack__logo--cloudflarepages { color: #f38020; }
+.tech-stack__logo--docker { color: #2496ed; }
+.tech-stack__logo--nginx { color: #009639; }

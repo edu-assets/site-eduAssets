@@ -1,0 +1,64 @@
+/* Site roles on top of the app palette (tokens.css is generated: do not edit it).
+   60-30-10: --page / --page-alt are the 60 (light ground), --band-* the 30 (eduAssets ink blue: a mix of the
+   brand's deepest blue toward slate-950, never the near-black slate-950 alone), --brand the 10 (actions, links,
+   focus). Components use only these names through the Tailwind theme in app/styles/app.css. */
+:root {
+  color-scheme: light;
+  --page: var(--surface-white);
+  --page-alt: var(--slate-50);
+  --surface: var(--surface-white);
+  --ink: var(--slate-900);
+  --muted: var(--slate-600);
+  --line: var(--slate-200);
+  --line-strong: var(--slate-300);
+  --brand: var(--primary-500);
+  --brand-hover: var(--primary-600);
+  --brand-ink: var(--primary-600);
+  --on-brand: var(--slate-50);
+  --soft: color-mix(in srgb, var(--primary-500) 7%, var(--page));
+  --soft-line: color-mix(in srgb, var(--primary-500) 18%, var(--page));
+  --band: color-mix(in srgb, var(--primary-900) 72%, var(--slate-950));
+  --band-raised: color-mix(in srgb, var(--primary-800) 55%, var(--band));
+  --band-text: var(--slate-50);
+  --band-muted: var(--slate-300);
+  --band-line: color-mix(in srgb, var(--slate-50) 16%, transparent);
+  --band-accent: var(--primary-300);
+  --band-ok: color-mix(in srgb, var(--success-color) 55%, var(--slate-50));
+  --band-warn: color-mix(in srgb, var(--warning-color) 60%, var(--slate-50));
+  --band-bad: color-mix(in srgb, var(--error-color) 60%, var(--slate-50));
+  --ok: var(--success-color);
+  --warn: var(--warning-color);
+  --bad: var(--error-color);
+  --header: color-mix(in srgb, var(--page) 88%, transparent);
+  --selection: var(--primary-100);
+  --shadow-color: var(--slate-950);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: var(--slate-900);
+  --page-alt: color-mix(in srgb, var(--slate-900) 55%, var(--slate-800));
+  --surface: var(--slate-800);
+  --ink: var(--slate-50);
+  --muted: var(--slate-300);
+  --line: var(--slate-700);
+  --line-strong: var(--slate-600);
+  --brand: var(--primary-500);
+  --brand-hover: var(--primary-400);
+  --brand-ink: var(--primary-300);
+  --soft: color-mix(in srgb, var(--primary-400) 9%, var(--page));
+  --soft-line: color-mix(in srgb, var(--primary-400) 22%, var(--page));
+  --selection: color-mix(in srgb, var(--primary-500) 45%, var(--slate-900));
+  --shadow-color: black;
+}
+
+/* Layers (z-index), referenced as `z-(--z-header)`: never a bare number in a component. */
+:root {
+  --z-below: -1;
+  --z-raised: 1;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-consent: 300;
+  --z-modal: 400;
+  --header-h: 4rem;
+}

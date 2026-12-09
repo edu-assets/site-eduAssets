@@ -1,7 +1,7 @@
 // Copies the app's design tokens into this repo as a generated file.
 // The site has no runtime dependency on the app: this runs on demand only.
 //   node scripts/sync-tokens.mjs [path/to/variables.css]
-// Default source: ../edu-assets/frontend/src/styles/base/variables.css
+// Default source: ../app/src/styles/base/variables.css
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(
   root,
-  process.argv[2] ?? '../edu-assets/frontend/src/styles/base/variables.css',
+  process.argv[2] ?? '../app/src/styles/base/variables.css',
 );
-const target = resolve(root, 'src/styles/base/tokens.css');
+const target = resolve(root, 'src/shared/styles/tokens.css');
 
 const css = readFileSync(source, 'utf8');
 if (!css.includes(':root')) throw new Error(`No :root block found in ${source}`);

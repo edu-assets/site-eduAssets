@@ -1,0 +1,10 @@
+export const SITE_URL = "https://eduassets.tech";
+export const APP_URL = "https://app.eduassets.tech";
+export const GITHUB_URL = "https://github.com/edu-assets/app-eduassets";
+export const DOCS_REPO_URL = "https://github.com/edu-assets/docs-eduassets";
+export const SITE_NAME = "eduAssets";
+export const DOCS_BASE_URL = "https://docs.eduassets.tech/docs";
+export const README_URL = `${DOCS_REPO_URL}/blob/main/README.md`;
+export const LINKEDIN_URL = "https://www.linkedin.com/in/dasilva-thiago/";
+export const PORTFOLIO_URL = "https://www.dasilva-thiago.dev";
+export const CONTACT_EMAIL = "thiagosilva785@gmail.com";

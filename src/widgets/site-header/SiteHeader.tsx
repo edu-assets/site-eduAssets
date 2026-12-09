@@ -1,0 +1,136 @@
+import { useEffect, useRef, useState } from "react";
+import { LanguageSwitch } from "~/features/language-switch/LanguageSwitch";
+import { ThemeToggle } from "~/features/theme-toggle/ThemeToggle";
+import { pagePath } from "~/shared/config/pages";
+import { APP_URL } from "~/shared/config/site";
+import { useContent } from "~/shared/content";
+import { useLocale } from "~/shared/i18n/locale";
+import { ui } from "~/shared/i18n/ui";
+import { lockScroll, unlockScroll } from "~/shared/lib/scrollLock";
+import { ButtonLink } from "~/shared/ui/Button";
+import { Icon } from "~/shared/ui/Icon";
+import { Wordmark } from "~/shared/ui/Wordmark";
+
+const CONTROL = "text-muted hover:bg-soft hover:text-ink";
+
+export function SiteHeader() {
+  const locale = useLocale();
+  const c = useContent();
+  const t = ui[locale];
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const home = pagePath("home", locale);
+  const onHome = typeof window === "undefined" || window.location.pathname === home;
+  const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
+  const nav = [
+    { id: "project", label: c.nav.project },
+    { id: "flow", label: c.nav.flow },
+    { id: "features", label: c.nav.features },
+    { id: "access", label: c.nav.access },
+    { id: "docs", label: c.nav.docs },
+  ];
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    lockScroll();
+    panel.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const onWide = () => {
+      if (window.matchMedia("(min-width: 1200px)").matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onWide);
+    return () => {
+      unlockScroll();
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onWide);
+      menuButton.current?.focus();
+    };
+  }, [open]);
+
+  return (
+    <header
+      data-scrolled={scrolled || open || undefined}
+      className="sticky top-0 z-(--z-header) h-(--header-h) border-b border-transparent bg-page transition-colors duration-400 ease-soft data-scrolled:border-line data-scrolled:bg-header data-scrolled:backdrop-blur-md"
+    >
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
+        {t.skip}
+      </a>
+      <div className="mx-auto flex h-full w-full max-w-wide items-center gap-8 px-5 md:px-8">
+        <a href={home} aria-label={t.home} className="shrink-0">
+          <Wordmark className="h-6 w-auto" />
+        </a>
+        <nav aria-label={t.mainNav} className="hidden lg:block">
+          <ul className="flex items-center gap-7 text-sm">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a href={anchor(item.id)} className="text-muted transition-colors duration-400 ease-soft hover:text-ink">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="ml-auto flex items-center gap-1">
+          <LanguageSwitch className={CONTROL} />
+          <ThemeToggle className={CONTROL} />
+          <span className="ml-3 hidden sm:inline-flex">
+            <ButtonLink href={APP_URL} size="sm" external>
+              {c.hero.primary}
+            </ButtonLink>
+          </span>
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.closeMenu : t.openMenu}
+            onClick={() => setOpen((value) => !value)}
+            className={`ml-1 inline-flex size-10 items-center justify-center rounded-md lg:hidden ${CONTROL}`}
+          >
+            <Icon name={open ? "close" : "menu"} className="size-5" />
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div
+          ref={panel}
+          id="mobile-menu"
+          className="band fixed inset-x-0 top-(--header-h) bottom-0 z-(--z-menu) overflow-y-auto bg-band px-5 pt-6 pb-10 text-band-text lg:hidden"
+        >
+          <nav aria-label={t.mainNav}>
+            <ul className="divide-y divide-band-line border-y border-band-line">
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={anchor(item.id)}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-4 text-lg font-semibold"
+                  >
+                    {item.label}
+                    <Icon name="chevronRight" className="size-5 text-band-accent" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ButtonLink href={APP_URL} external trailing="arrowRight" className="mt-8 w-full">
+            {c.hero.primary}
+          </ButtonLink>
+        </div>
+      )}
+    </header>
+  );
+}
