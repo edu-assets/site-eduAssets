@@ -1,0 +1,13 @@
+// Cloudflare Worker that serves the prerendered site as static assets (no server code).
+{
+  "name": "site-eduassets",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./build/client",
+    // build/client/404.html is served with status 404 for unknown URLs.
+    "not_found_handling": "404-page",
+    // /en -> /en/ ; each page is <path>/index.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}
