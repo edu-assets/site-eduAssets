@@ -22,7 +22,8 @@ export function SiteHeader() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const home = pagePath("home", locale);
-  const onHome = typeof window === "undefined" || window.location.pathname === home;
+  const onHome =
+    typeof window === "undefined" || window.location.pathname === home;
   const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
   const nav = [
     { id: "project", label: c.nav.project },
@@ -42,7 +43,7 @@ export function SiteHeader() {
   useEffect(() => {
     if (!open) return;
     lockScroll();
-    panel.current?.querySelector<HTMLElement>("a")?.focus();
+    panel.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -55,57 +56,67 @@ export function SiteHeader() {
       unlockScroll();
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onWide);
-      menuButton.current?.focus();
+      menuButton.current?.focus({ preventScroll: true });
     };
   }, [open]);
 
   return (
-    <header
-      data-scrolled={scrolled || open || undefined}
-      className="sticky top-0 z-(--z-header) h-(--header-h) border-b border-transparent bg-page transition-colors duration-400 ease-soft data-scrolled:border-line data-scrolled:bg-header data-scrolled:backdrop-blur-md"
-    >
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
-        {t.skip}
-      </a>
-      <div className="mx-auto flex h-full w-full max-w-wide items-center gap-8 px-5 md:px-8">
-        <a href={home} aria-label={t.home} className="shrink-0">
-          <Wordmark className="h-6 w-auto" />
+    <>
+      <header
+        data-scrolled={scrolled || open || undefined}
+        className="sticky top-0 z-(--z-header) h-(--header-h) border-b border-transparent bg-page transition-colors duration-400 ease-soft data-scrolled:border-line data-scrolled:bg-header data-scrolled:backdrop-blur-md"
+      >
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
+        >
+          {t.skip}
         </a>
-        <nav aria-label={t.mainNav} className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-sm">
-            {nav.map((item) => (
-              <li key={item.id}>
-                <a href={anchor(item.id)} className="text-muted transition-colors duration-400 ease-soft hover:text-ink">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="ml-auto flex items-center gap-1">
-          <span className="mr-2 hidden sm:inline-flex">
-            <LanguageSwitch />
-          </span>
-          <ThemeToggle className={`size-10 ${CONTROL}`} />
-          <span className="ml-3 hidden sm:inline-flex">
-            <ButtonLink href={APP_URL} size="sm" external>
-              {c.hero.primary}
-            </ButtonLink>
-          </span>
-          <button
-            ref={menuButton}
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t.closeMenu : t.openMenu}
-            onClick={() => setOpen((value) => !value)}
-            className={`ml-1 inline-flex size-10 items-center justify-center rounded-md lg:hidden ${CONTROL}`}
-          >
-            <Icon name={open ? "close" : "menu"} className="size-5" />
-          </button>
+        <div className="mx-auto flex h-full w-full max-w-wide items-center gap-8 px-5 md:px-8">
+          <a href={home} aria-label={t.home} className="shrink-0">
+            <Wordmark className="h-6 w-auto" />
+          </a>
+          <nav aria-label={t.mainNav} className="hidden lg:block">
+            <ul className="flex items-center gap-7 text-sm">
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={anchor(item.id)}
+                    className="text-muted transition-colors duration-400 ease-soft hover:text-ink"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ml-auto flex items-center gap-1">
+            <span className="mr-2 hidden sm:inline-flex">
+              <LanguageSwitch />
+            </span>
+            <ThemeToggle className={`size-10 ${CONTROL}`} />
+            <span className="ml-3 hidden sm:inline-flex">
+              <ButtonLink href={APP_URL} size="sm" external>
+                {c.hero.primary}
+              </ButtonLink>
+            </span>
+            <button
+              ref={menuButton}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? t.closeMenu : t.openMenu}
+              onClick={() => setOpen((value) => !value)}
+              className={`ml-1 inline-flex size-10 items-center justify-center rounded-md lg:hidden ${CONTROL}`}
+            >
+              <Icon name={open ? "close" : "menu"} className="size-5" />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
+      {/* Outside the header on purpose: the header's backdrop-filter would become the containing block of this
+        fixed panel and squeeze it to the header's height. */}
       {open && (
         <div
           ref={panel}
@@ -122,7 +133,10 @@ export function SiteHeader() {
                     className="flex items-center justify-between py-4 text-lg font-semibold"
                   >
                     {item.label}
-                    <Icon name="chevronRight" className="size-5 text-band-accent" />
+                    <Icon
+                      name="chevronRight"
+                      className="size-5 text-band-accent"
+                    />
                   </a>
                 </li>
               ))}
@@ -132,11 +146,16 @@ export function SiteHeader() {
             <LanguageSwitch size="lg" />
             <ThemeToggle className="size-11 border border-band-line text-band-text" />
           </div>
-          <ButtonLink href={APP_URL} external trailing="arrowRight" className="mt-8 w-full">
+          <ButtonLink
+            href={APP_URL}
+            external
+            trailing="arrowRight"
+            className="mt-8 w-full"
+          >
             {c.hero.primary}
           </ButtonLink>
         </div>
       )}
-    </header>
+    </>
   );
 }

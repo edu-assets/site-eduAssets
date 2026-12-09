@@ -90,6 +90,23 @@ test.describe("behavior", () => {
     await expect(opener).toBeFocused();
   });
 
+  test("on phones the menu panel fills the screen below the header", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.evaluate(() => scrollTo({ top: 1200, behavior: "instant" }));
+    const before = await page.evaluate(() => scrollY);
+    // A plain click: Playwright's own click scrolls the sticky button "into view" first, which a tap never does.
+    await page.getByRole("button", { name: "Abrir menu" }).evaluate((button: HTMLButtonElement) => button.click());
+    const panel = page.locator("#mobile-menu");
+    await expect(panel.getByRole("link", { name: "Documentação" })).toBeInViewport();
+    const box = await panel.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThan(700);
+    expect((await page.locator("body > header").boundingBox())?.y).toBe(0);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  });
+
   test("on phones a screenshot opens at full size and closes again", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
