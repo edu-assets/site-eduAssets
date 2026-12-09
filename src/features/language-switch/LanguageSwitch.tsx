@@ -1,19 +1,24 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
-import { PAGES } from "~/shared/config/pages";
+import br from "~/shared/assets/flags/br.svg";
+import us from "~/shared/assets/flags/us.svg";
+import { PAGES, type Locale } from "~/shared/config/pages";
 import { HTML_LANG, localeFromPath } from "~/shared/i18n/locale";
 import { ui } from "~/shared/i18n/ui";
 
 const SCROLL_KEY = "eduassets-lang-scroll";
 const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
+const OPTIONS: { locale: Locale; flag: string; name: string }[] = [
+  { locale: "pt-br", flag: br, name: "Português (Brasil)" },
+  { locale: "en", flag: us, name: "English" },
+];
 
-// Links to the same page in the other language (a full page load) and keeps the reading position.
-export function LanguageSwitch({ className = "" }: { className?: string }) {
+// Both flags, the current one marked. Each links to the same page in that language (a full page load) and keeps
+// the reading position.
+export function LanguageSwitch({ size = "md" }: { size?: "md" | "lg" }) {
   const { pathname } = useLocation();
   const locale = localeFromPath(pathname);
-  const other = locale === "en" ? "pt-br" : "en";
-  const page = PAGES.find((candidate) => candidate.path === withSlash(pathname));
-  const target = PAGES.find((candidate) => candidate.key === (page?.key ?? "home") && candidate.locale === other);
+  const key = PAGES.find((page) => page.path === withSlash(pathname))?.key ?? "home";
 
   useEffect(() => {
     try {
@@ -35,17 +40,30 @@ export function LanguageSwitch({ className = "" }: { className?: string }) {
     }
   };
 
+  const cell = size === "lg" ? "h-11 w-14" : "h-7 w-8";
+  const flag = size === "lg" ? "size-7" : "size-5";
   return (
-    <a
-      href={target?.path ?? "/"}
-      hrefLang={HTML_LANG[other]}
-      lang={HTML_LANG[other]}
-      onClick={remember}
-      title={ui[locale].otherLanguage}
-      aria-label={ui[locale].otherLanguage}
-      className={`inline-flex h-10 items-center rounded-md px-2.5 font-mono text-xs font-medium uppercase tracking-label transition-colors duration-400 ease-soft ${className}`}
-    >
-      {other === "en" ? "EN" : "PT"}
-    </a>
+    <nav aria-label={ui[locale].language} className="inline-flex gap-0.5 rounded-full border border-line p-0.5 on-band:border-band-line">
+      {OPTIONS.map((option) => {
+        const current = option.locale === locale;
+        const href = PAGES.find((page) => page.key === key && page.locale === option.locale)?.path ?? "/";
+        return (
+          <a
+            key={option.locale}
+            href={href}
+            hrefLang={HTML_LANG[option.locale]}
+            lang={HTML_LANG[option.locale]}
+            title={option.name}
+            aria-current={current ? "true" : undefined}
+            data-current={current || undefined}
+            onClick={current ? undefined : remember}
+            className={`grid ${cell} place-items-center rounded-full opacity-50 transition duration-400 ease-soft hover:opacity-100 data-current:bg-soft data-current:opacity-100 on-band:data-current:bg-band-raised`}
+          >
+            <img src={option.flag} alt="" width={20} height={20} className={`${flag} rounded-full`} />
+            <span className="sr-only">{option.name}</span>
+          </a>
+        );
+      })}
+    </nav>
   );
 }

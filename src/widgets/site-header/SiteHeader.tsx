@@ -83,8 +83,10 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <LanguageSwitch className={CONTROL} />
-          <ThemeToggle className={CONTROL} />
+          <span className="mr-2 hidden sm:inline-flex">
+            <LanguageSwitch />
+          </span>
+          <ThemeToggle className={`size-10 ${CONTROL}`} />
           <span className="ml-3 hidden sm:inline-flex">
             <ButtonLink href={APP_URL} size="sm" external>
               {c.hero.primary}
@@ -126,6 +128,10 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
+          <div className="mt-8 flex items-center justify-between">
+            <LanguageSwitch size="lg" />
+            <ThemeToggle className="size-11 border border-band-line text-band-text" />
+          </div>
           <ButtonLink href={APP_URL} external trailing="arrowRight" className="mt-8 w-full">
             {c.hero.primary}
           </ButtonLink>

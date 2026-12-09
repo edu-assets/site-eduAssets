@@ -13,6 +13,7 @@
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant on-band (&:where(.band *));
 
 /* The closed design system. The default Tailwind palette, type scale, radii and shadows are switched off, so a
    class outside these names generates nothing (and src/design-tokens.test.ts rejects arbitrary values). */
@@ -195,9 +196,8 @@
     min-height: calc(100svh - var(--header-h));
   }
 
-  .hero-panel {
-    width: 38%;
-    border-end-start-radius: var(--radius-xl);
+  .hero-backdrop {
+    inset-block: 18%;
   }
 
   .hero-video {
@@ -255,5 +255,32 @@
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--ink);
+  }
+}
+
+/* The single container widens on large screens (Tailwind emits --container-wide on :root in its theme layer). */
+@media (min-width: 1600px) {
+  :root {
+    --container-wide: 80rem;
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --container-wide: 90rem;
+  }
+}
+
+/* Architecture map: node, connector, node, connector, node; one column on phones. */
+@layer components {
+  .arch-grid {
+    display: grid;
+  }
+
+  @media (min-width: 900px) {
+    .arch-grid {
+      grid-template-columns: 1fr 2rem 1fr 2rem 1fr;
+      grid-template-rows: auto 1.5rem auto;
+    }
   }
 }

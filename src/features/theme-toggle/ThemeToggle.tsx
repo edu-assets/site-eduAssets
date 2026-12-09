@@ -25,7 +25,7 @@ function apply(theme: Theme): void {
 
 // The pre-paint script (public/theme-init.js) sets data-theme before React; this button only flips it. Both icons
 // are rendered and CSS shows the right one, so the prerendered HTML is correct for either theme.
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "size-10" }: { className?: string }) {
   const t = ui[useLocale()];
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      className={`inline-flex size-10 items-center justify-center rounded-md transition-colors duration-400 ease-soft ${className}`}
+      className={`inline-flex items-center justify-center rounded-md transition-colors duration-400 ease-soft ${className}`}
       title={`${t.toDark} / ${t.toLight}`}
     >
       <span className="sr-only theme-icon-moon">{t.toDark}</span>

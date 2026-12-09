@@ -10,7 +10,6 @@ export function Hero() {
   const { hero } = c;
   return (
     <section aria-labelledby="hero-title" className="hero relative isolate">
-      <div aria-hidden="true" className="hero-panel absolute inset-y-0 right-0 z-(--z-below) hidden bg-soft md:block" />
       <div className="mx-auto grid w-full max-w-wide gap-12 px-5 md:grid-cols-12 md:items-center md:gap-8 md:px-8">
         <div className="hero-copy flex flex-col justify-center md:col-span-7 md:pr-8">
           <h1 id="hero-title" className="text-display font-semibold tracking-tight">
@@ -30,7 +29,9 @@ export function Hero() {
             <span className="rounded-sm border border-line px-1.5 py-0.5 font-mono text-xs text-ink">{hero.version}</span>
           </p>
         </div>
-        <div className="pb-16 md:col-span-5 md:py-12">
+        <div className="relative pb-16 md:col-span-5 md:py-12">
+          {/* The proof panel belongs to the media column, so it scales with the layout instead of the window. */}
+          <div aria-hidden="true" className="hero-backdrop absolute inset-x-0 z-(--z-below) hidden rounded-xl border border-soft-line bg-soft md:block" />
           <HeroVideo label={c.project.solution.photo.alt} />
         </div>
       </div>
