@@ -4,7 +4,7 @@ type RfidPhoto = { alt: string; caption: string };
 export interface LandingContent {
   lang: { href: string; label: string; title: string };
   nav: { project: string; problem: string; flow: string; features: string; differentials: string; access: string; tech: string; docs: string; profile: string };
-  hero: { version: string; title: string; lead: string; primary: string; secondary: string; note: string };
+  hero: { version: string; title: string; stats: { value: string; label: string }[]; primary: string; secondary: string; note: string };
   flow: { title: string; lead: string; steps: TextItem[] };
   features: {
     title: string;

@@ -5,7 +5,7 @@ const ICONS: IconName[] = ["database", "split", "eye", "contactless"];
 
 export function Decisions({ title, decisions }: { title: string; decisions: { title: string; text: string }[] }) {
   return (
-    <div className="mt-20 md:mt-28">
+    <div className="mt-20 border-t border-line pt-10 md:mt-28">
       <h3 className="text-lg font-semibold">{title}</h3>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {decisions.map((decision, index) => (

@@ -10,15 +10,15 @@ const MARKS: { icon: IconName; tone: string }[] = [
   { icon: "history", tone: "text-muted" },
 ];
 
-export function PanelQuestions({ title, questions }: { title: string; questions: string[] }) {
+export function PanelQuestions({ title, questions, className = "" }: { title: string; questions: string[]; className?: string }) {
   return (
-    <div className="mt-12 rounded-xl border border-soft-line bg-soft p-5 md:p-8">
+    <div className={`rounded-lg border border-soft-line bg-soft p-5 md:p-6 ${className}`}>
       <p className="font-semibold">{title}</p>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
         {questions.map((question, index) => {
           const mark = MARKS[index] ?? MARKS[0]!;
           return (
-            <li key={question} className="flex gap-3 rounded-lg border border-line bg-surface p-4 lg:flex-col">
+            <li key={question} className="flex items-center gap-3 rounded-md border border-line bg-surface px-4 py-3">
               <Icon name={mark.icon} className={`size-5 shrink-0 ${mark.tone}`} />
               <span className="text-sm font-medium">{question}</span>
             </li>

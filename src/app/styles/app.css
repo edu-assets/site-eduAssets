@@ -93,6 +93,10 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --color-header: var(--header);
+  --color-chrome: var(--chrome);
+  --color-dot-close: var(--dot-close);
+  --color-dot-min: var(--dot-min);
+  --color-dot-max: var(--dot-max);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -196,23 +200,9 @@
     min-height: calc(100svh - var(--header-h));
   }
 
-  .hero-backdrop {
-    inset-block: 18%;
-  }
-
-  .hero-video {
-    aspect-ratio: 9 / 16;
-    width: min(100%, 24rem);
-  }
-
   @media (min-width: 900px) {
     .hero-copy {
       min-height: 0;
-    }
-
-    .hero-video {
-      width: auto;
-      height: min(calc(100svh - var(--header-h) - 6rem), 44rem);
     }
   }
 }

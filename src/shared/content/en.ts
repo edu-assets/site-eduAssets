@@ -6,8 +6,12 @@ export const en: LandingContent = {
   nav: { project: 'The project', problem: 'The problem', flow: 'Workflow', features: 'Features', differentials: 'Capabilities', access: 'Access', tech: 'Technology', docs: 'Documentation', profile: 'Author' },
   hero: {
     version: `v${PRODUCT_VERSION}`,
-    title: 'School equipment management',
-    lead: 'eduAssets records who took what, keeps stock up to date, tracks maintenance and breakage, and exports reports as CSV, Excel and PDF.',
+    title: 'a system in use at a state school',
+    stats: [
+      { value: '195', label: 'devices tracked' },
+      { value: '286+', label: 'tickets handled' },
+      { value: '1,971+', label: 'devices lent' }
+    ],
     primary: 'Open the system',
     secondary: 'View code on GitHub',
     note: 'Opens in Guest Mode: read-only, no sign-up.'

@@ -30,6 +30,10 @@
   --warn: var(--warning-color);
   --bad: var(--error-color);
   --header: color-mix(in srgb, var(--page) 88%, transparent);
+  --chrome: var(--slate-100);
+  --dot-close: var(--error-color);
+  --dot-min: var(--warning-color);
+  --dot-max: var(--success-color);
   --selection: var(--primary-100);
   --shadow-color: var(--slate-950);
 }
@@ -43,6 +47,7 @@ html[data-theme="dark"] {
   --muted: var(--slate-300);
   --line: var(--slate-700);
   --line-strong: var(--slate-600);
+  --chrome: var(--slate-700);
   --brand: var(--primary-500);
   --brand-hover: var(--primary-400);
   --brand-ink: var(--primary-300);

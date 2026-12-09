@@ -9,45 +9,40 @@ import { Architecture } from "./Architecture";
 import { Decisions } from "./Decisions";
 import { PanelQuestions } from "./PanelQuestions";
 
-// Challenge → solution → decisions, told with real photographs, the system's own status language and a map of
-// what was built.
+// Challenge → solution → decisions. Each part opens the same way (rule, heading, one paragraph) and its evidence
+// follows underneath, so the page reads top to bottom instead of across loose columns.
 export function ProjectSection() {
   const { project } = useContent();
   return (
     <Section id="project" title={project.title} lead={project.lead}>
-      <div className="mt-14 grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
-        <div className="md:col-span-5">
-          <h3 className="text-lg font-semibold">{project.challenge.title}</h3>
-          <p className="mt-3 text-md text-muted">{project.challenge.text}</p>
+      <div className="mt-14 border-t border-line pt-10">
+        <h3 className="text-lg font-semibold">{project.challenge.title}</h3>
+        <p className="mt-3 max-w-measure text-md text-muted">{project.challenge.text}</p>
+        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
+          <Photo
+            className="lg:col-span-7"
+            src={{ small: cartSmall, large: cartLarge }}
+            width={1600}
+            height={720}
+            alt={project.challenge.photo.alt}
+            caption={project.challenge.photo.caption}
+          />
+          <PanelQuestions className="lg:col-span-5" title={project.challenge.questionsTitle} questions={project.challenge.questions} />
         </div>
-        <Photo
-          className="md:col-span-7"
-          src={{ small: cartSmall, large: cartLarge }}
-          width={1600}
-          height={720}
-          alt={project.challenge.photo.alt}
-          caption={project.challenge.photo.caption}
-        />
       </div>
 
-      <PanelQuestions title={project.challenge.questionsTitle} questions={project.challenge.questions} />
-
-      <div className="mt-20 md:mt-28">
+      <div className="mt-20 border-t border-line pt-10 md:mt-28">
+        <h3 className="text-lg font-semibold">{project.solution.title}</h3>
+        <p className="mt-3 max-w-measure text-md text-muted">{project.solution.text}</p>
         <Photo
+          className="mt-8"
           src={{ small: balcaoSmall, large: balcaoLarge }}
           width={1600}
           height={720}
           sizes="(min-width: 1200px) 1120px, 100vw"
           alt={project.solution.photo.alt}
-          caption={project.solution.photo.caption}
         />
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h3 className="text-lg font-semibold">{project.solution.title}</h3>
-            <p className="mt-3 text-md text-muted">{project.solution.text}</p>
-          </div>
-          <Architecture className="lg:col-span-8" title={project.scopeTitle} scope={project.scope} />
-        </div>
+        <Architecture className="mt-12" title={project.scopeTitle} scope={project.scope} />
       </div>
 
       <Decisions title={project.decisionsTitle} decisions={project.decisions} />

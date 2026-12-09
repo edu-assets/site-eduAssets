@@ -6,8 +6,12 @@ export const ptBr: LandingContent = {
   nav: { project: 'O projeto', problem: 'O problema', flow: 'Fluxo', features: 'Funcionalidades', differentials: 'Recursos', access: 'Acesso', tech: 'Tecnologia', docs: 'Documentação', profile: 'Autor' },
   hero: {
     version: `v${PRODUCT_VERSION}`,
-    title: 'Controle de equipamentos',
-    lead: 'O eduAssets registra quem retirou o quê, mantém o estoque atualizado, acompanha manutenções e quebras e exporta relatórios em CSV, Excel e PDF.',
+    title: 'sistema em uso em uma escola estadual',
+    stats: [
+      { value: '195', label: 'equipamentos controlados' },
+      { value: '+286', label: 'chamados atendidos' },
+      { value: '+1.971', label: 'equipamentos emprestados' }
+    ],
     primary: 'Acessar o sistema',
     secondary: 'Ver código no GitHub',
     note: 'Abre em Guest Mode: somente leitura, sem cadastro.'

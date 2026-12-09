@@ -3,8 +3,8 @@ import { useContent } from "~/shared/content";
 import { ButtonLink } from "~/shared/ui/Button";
 import { HeroVideo } from "./HeroVideo";
 
-// Fills the first viewport (minus the header) with the copy vertically centered; on phones the copy and the
-// primary action come first and the video follows.
+// Leads with proof: the product name, where it runs, and three numbers from real use. Fills the first viewport
+// (minus the header); on phones the copy and the primary action come first and the video follows.
 export function Hero() {
   const c = useContent();
   const { hero } = c;
@@ -12,11 +12,18 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="hero relative isolate">
       <div className="mx-auto grid w-full max-w-wide gap-12 px-5 md:grid-cols-12 md:items-center md:gap-8 md:px-8">
         <div className="hero-copy flex flex-col justify-center md:col-span-7 md:pr-8">
-          <h1 id="hero-title" className="text-display font-semibold tracking-tight">
-            {hero.title}
+          <h1 id="hero-title" className="max-w-2xl text-2xl font-semibold tracking-tight">
+            <span className="text-brand-ink">eduAssets</span>, {hero.title}
           </h1>
-          <p className="mt-6 max-w-xl text-md text-muted">{hero.lead}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-4 sm:gap-6">
+            {hero.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col gap-1 border-l-2 border-brand pl-3 sm:pl-5">
+                <dt className="order-last text-sm text-muted">{stat.label}</dt>
+                <dd className="text-xl font-semibold tracking-tight tabular-nums">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href={APP_URL} external trailing="arrowRight">
               {hero.primary}
             </ButtonLink>
@@ -29,10 +36,8 @@ export function Hero() {
             <span className="rounded-sm border border-line px-1.5 py-0.5 font-mono text-xs text-ink">{hero.version}</span>
           </p>
         </div>
-        <div className="relative pb-16 md:col-span-5 md:py-12">
-          {/* The proof panel belongs to the media column, so it scales with the layout instead of the window. */}
-          <div aria-hidden="true" className="hero-backdrop absolute inset-x-0 z-(--z-below) hidden rounded-xl border border-soft-line bg-soft md:block" />
-          <HeroVideo label={c.project.solution.photo.alt} />
+        <div className="pb-16 md:col-span-5 md:py-12">
+          <HeroVideo label={c.project.solution.photo.alt} caption={c.project.solution.photo.caption} />
         </div>
       </div>
     </section>
