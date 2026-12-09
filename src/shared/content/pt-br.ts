@@ -121,7 +121,7 @@ export const ptBr: LandingContent = {
   project: {
     title: 'Do desafio operacional à implementação full-stack',
     lead: 'Sistema web full-stack para controle de estoque, empréstimos, devoluções e ocorrências de equipamentos escolares.',
-    challenge: { title: 'O desafio', text: 'Escolas frequentemente controlam notebooks, tablets e acessórios por planilhas dispersas, dificultando saber o que está disponível, emprestado, em manutenção ou quebrado.', photo: { alt: 'Carrinho com notebooks guardados em compartimentos numerados.', caption: 'O cenário que o sistema organiza: equipamentos numerados, emprestados e devolvidos todos os dias.' }, questionsTitle: 'O painel responde, sem precisar abrir planilhas:', questions: [
+    challenge: { title: 'O desafio', text: 'Escolas frequentemente controlam notebooks, tablets e acessórios em folhas de papel preenchidas à mão ou em planilhas dispersas, dificultando saber o que está disponível, emprestado, em manutenção ou quebrado.', photo: { alt: 'Duas pranchetas com folhas de retirada e devolução preenchidas à mão, cheias de rasuras e linhas incompletas, ao lado de um relatório de equipamentos impresso pelo sistema. Os nomes estão desfocados.', caption: 'Antes do sistema: folhas de papel com rasuras, quantidades somadas à mão e devoluções sem horário. À direita, o relatório gerado pelo eduAssets.' }, questionsTitle: 'O painel responde, sem precisar abrir planilhas:', questions: [
       'Quantos equipamentos existem e quantos estão disponíveis?',
       'O que está emprestado, e para quem?',
       'O que está em manutenção?',

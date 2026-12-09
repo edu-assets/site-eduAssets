@@ -1,7 +1,7 @@
 import balcaoLarge from "~/shared/assets/photos/balcao-1600.webp";
 import balcaoSmall from "~/shared/assets/photos/balcao-960.webp";
-import cartLarge from "~/shared/assets/photos/carrinho-notebooks-1600.webp";
-import cartSmall from "~/shared/assets/photos/carrinho-notebooks-960.webp";
+import sheetsLarge from "~/shared/assets/photos/folhas-papel-1600.webp";
+import sheetsSmall from "~/shared/assets/photos/folhas-papel-960.webp";
 import { useContent } from "~/shared/content";
 import { Photo } from "~/shared/ui/Photo";
 import { Section } from "~/shared/ui/Section";
@@ -21,7 +21,7 @@ export function ProjectSection() {
         <div data-reveal className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
           <Photo
             className="lg:col-span-7"
-            src={{ small: cartSmall, large: cartLarge }}
+            src={{ small: sheetsSmall, large: sheetsLarge }}
             width={1600}
             height={720}
             alt={project.challenge.photo.alt}
