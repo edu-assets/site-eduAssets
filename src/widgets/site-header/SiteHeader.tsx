@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LanguageSwitch } from "~/features/language-switch/LanguageSwitch";
+import { NavCurtain } from "~/features/section-nav/NavCurtain";
+import { goToSection, isPlainClick } from "~/features/section-nav/sectionNav";
+import { useActiveSection } from "~/features/section-nav/useActiveSection";
 import { ThemeToggle } from "~/features/theme-toggle/ThemeToggle";
 import { pagePath } from "~/shared/config/pages";
 import { APP_URL } from "~/shared/config/site";
@@ -32,6 +35,50 @@ export function SiteHeader() {
     { id: "access", label: c.nav.access },
     { id: "docs", label: c.nav.docs },
   ];
+  const ids = nav.map((item) => item.id);
+  const moving = useRef(false);
+  const [active, setActive] = useActiveSection(ids, moving);
+  const list = useRef<HTMLUListElement>(null);
+  const indicator = useRef<HTMLSpanElement>(null);
+
+  // The 2px brand line under the current item slides from item to item.
+  useLayoutEffect(() => {
+    const place = () => {
+      const link = active ? list.current?.querySelector<HTMLElement>(`a[data-id="${active}"]`) : null;
+      const line = indicator.current;
+      if (!line) return;
+      line.style.opacity = link ? "1" : "0";
+      if (link) {
+        line.style.transform = `translateX(${link.offsetLeft}px)`;
+        line.style.width = `${link.offsetWidth}px`;
+      }
+    };
+    place();
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place);
+    return () => window.removeEventListener("resize", place);
+  }, [active, locale]);
+
+  const go = (event: MouseEvent, id: string, fromMenu = false) => {
+    if (!onHome || !isPlainClick(event)) return;
+    event.preventDefault();
+    const index = ids.indexOf(id);
+    const target = {
+      id,
+      step: index >= 0 ? String(index + 1).padStart(2, "0") : "00",
+      label: index >= 0 ? nav[index]!.label : "eduAssets",
+    };
+    moving.current = true;
+    setActive(index >= 0 ? id : null);
+    const run = () =>
+      goToSection(target).finally(() => {
+        moving.current = false;
+      });
+    if (fromMenu) {
+      setOpen(false);
+      requestAnimationFrame(() => requestAnimationFrame(run));
+    } else run();
+  };
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);
@@ -63,6 +110,7 @@ export function SiteHeader() {
   return (
     <>
       <header
+        data-site-header
         data-scrolled={scrolled || open || undefined}
         className="sticky top-0 z-(--z-header) h-(--header-h) border-b border-transparent bg-page transition-colors duration-400 ease-soft data-scrolled:border-line data-scrolled:bg-header data-scrolled:backdrop-blur-md"
       >
@@ -73,21 +121,30 @@ export function SiteHeader() {
           {t.skip}
         </a>
         <div className="mx-auto flex h-full w-full max-w-wide items-center gap-8 px-5 md:px-8">
-          <a href={home} aria-label={t.home} className="shrink-0">
+          <a href={home} aria-label={t.home} className="shrink-0" onClick={(event) => go(event, "top")}>
             <NavIcon />
           </a>
           <nav aria-label={t.mainNav} className="hidden lg:block">
-            <ul className="flex items-center gap-7 text-sm">
+            <ul ref={list} className="relative flex items-center gap-7 text-sm">
               {nav.map((item) => (
                 <li key={item.id}>
                   <a
                     href={anchor(item.id)}
-                    className="text-muted transition-colors duration-400 ease-soft hover:text-ink"
+                    data-id={item.id}
+                    aria-current={active === item.id ? "location" : undefined}
+                    data-current={active === item.id || undefined}
+                    onClick={(event) => go(event, item.id)}
+                    className="text-muted transition-colors duration-400 ease-soft hover:text-ink data-current:text-ink"
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
+              <span
+                aria-hidden="true"
+                ref={indicator}
+                className="nav-indicator"
+              />
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-1">
@@ -129,7 +186,10 @@ export function SiteHeader() {
                 <li key={item.id}>
                   <a
                     href={anchor(item.id)}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => {
+                      if (onHome && isPlainClick(event)) go(event, item.id, true);
+                      else setOpen(false);
+                    }}
                     className="flex items-center justify-between py-4 text-lg font-semibold"
                   >
                     {item.label}
@@ -156,6 +216,9 @@ export function SiteHeader() {
           </ButtonLink>
         </div>
       )}
+      {/* Always rendered: the prerender cannot tell the home page apart (no window), so a condition here would
+        not hydrate. The band stays hidden and inert off the home page. */}
+      <NavCurtain />
     </>
   );
 }

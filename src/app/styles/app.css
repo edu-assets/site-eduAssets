@@ -692,3 +692,85 @@
     background: var(--page);
   }
 }
+
+/* Header links (features/section-nav): the curtain. Other motions compared on 2026-12-11 are in docs/NAV_MOTIONS.md. */
+@layer components {
+  /* The current section's item: a 2px brand line that slides from item to item. */
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: -0.6rem;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--brand);
+    pointer-events: none;
+    transition:
+      transform 0.45s var(--ease-soft),
+      width 0.45s var(--ease-soft),
+      opacity 0.3s var(--ease-soft);
+  }
+
+  /* The ink band drops from the header, shows the section's step and name, and lifts. */
+  .nav-curtain {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: var(--z-menu);
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .nav-curtain[data-state="in"],
+  .nav-curtain[data-state="out"] {
+    visibility: visible;
+  }
+
+  .nav-curtain[data-state="in"] {
+    clip-path: inset(0);
+    transition: clip-path 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .nav-curtain[data-state="out"] {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .nav-curtain-inner > * {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  .nav-curtain[data-state="in"] .nav-curtain-inner > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s var(--ease-soft) 0.06s,
+      transform 0.5s var(--ease-soft) 0.06s;
+  }
+
+  .nav-curtain[data-state="in"] .nav-curtain-inner > :nth-child(2) {
+    transition-delay: 0.14s;
+  }
+
+  .nav-curtain[data-state="in"] .nav-curtain-inner > :nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  .nav-curtain[data-state="out"] .nav-curtain-inner > * {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition:
+      opacity 0.2s cubic-bezier(0.4, 0, 1, 1),
+      transform 0.3s cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  /* While the band covers the view, every reveal waits hidden; the section's entrance plays as the band lifts. */
+  html[data-motion][data-nav-hold] [data-reveal],
+  html[data-motion][data-nav-hold] [data-stagger] > * {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: none;
+  }
+}

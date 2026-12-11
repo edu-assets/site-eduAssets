@@ -60,6 +60,8 @@ node scripts/sync-tokens.mjs <path>       # or pass the file explicitly
 
 The theme is chosen before first paint by `public/theme-init.js`, which also sets `data-motion` on `<html>`. Entrance and scroll-reveal animations run only while that flag is present and the visitor has not asked for reduced motion; if the page has not hydrated after four seconds, the script removes the flag so content never stays hidden.
 
+Header links on the home page do not use the browser's smooth scroll (it ran through every section in between). `features/section-nav` drops the ink band from the header with the section's step and name, jumps under it, and lifts the band with the section's title 2rem below the header; a 2px brand line under the current item follows the section being read. Reduced motion gets an instant jump; the address gets the `#id` and the heading takes focus. Two other motions that were compared are kept in [NAV_MOTIONS.md](NAV_MOTIONS.md).
+
 ## i18n
 
 The site has static PT-BR (`/`) and English (`/en/`) routes, plus the privacy and cookie policies in both languages. `src/shared/config/pages.ts` lists every public URL; the same list drives the prerender, the sitemap and the e2e route tests. A new language needs a content file typed by `LandingContent` and its own entries in that list.
