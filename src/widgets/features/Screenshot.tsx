@@ -20,7 +20,7 @@ function Images({ shot, alt, className }: { shot: Shot; alt: string; className: 
   );
 }
 
-// A product screenshot in the window frame, in the current theme. On phones the capture is too small to read, so a
+// A project screenshot in the window frame, in the current theme. On phones the capture is too small to read, so a
 // tap opens it at its real size in a full-screen dialog that pans sideways.
 export function Screenshot({ shot, alt, caption }: { shot: Shot; alt: string; caption: string }) {
   const t = ui[useLocale()];

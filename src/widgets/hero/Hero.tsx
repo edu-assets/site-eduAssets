@@ -20,7 +20,7 @@ function Stat({ value, label, index }: { value: string; label: string; index: nu
   );
 }
 
-// Leads with proof: the product name, where it runs, and three numbers from real use, under soft brand
+// Leads with proof: the project name, where it runs, and three numbers from real use, under soft brand
 // light. Fills the first viewport (minus the header). On phones the copy column dissolves (`contents`) so
 // the video sits right under the title, followed by the numbers and the actions; from md the copy is one
 // column beside the video and the `order-*` classes only keep its own children in sequence.
