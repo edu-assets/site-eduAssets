@@ -1,5 +1,9 @@
 # Changelog — eduAssets site
 
+## 1.10.0 — Project minor release status — 2026-12-16
+
+- Synchronized the site release status and package metadata with the project's official 1.10.0 release (teacher accounts that record loans in their own name, return times counted in school lessons, extending a loan's time, other people's loans shown without names, and mobile fixes, recorded in the central bilingual changelog).
+
 ## 1.9.0 — Project minor release status — 2026-12-16
 
 - Synchronized the site release status and package metadata with the project's official 1.9.0 release (new app interface, expired-schedule resolution, record editing, per-item partial returns, and a bilingual quick guide, recorded in the central bilingual changelog).

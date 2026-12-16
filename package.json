@@ -1,6 +1,6 @@
 {
   "name": "eduassets-site",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "type": "module",
   "description": "Public landing page for eduAssets (eduassets.tech).",
