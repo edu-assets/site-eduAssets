@@ -1,5 +1,10 @@
 # Changelog — eduAssets site
 
+## 1.9.0 — Project minor release status — 2026-12-16
+
+- Synchronized the site release status and package metadata with the project's official 1.9.0 release (new app interface, expired-schedule resolution, record editing, per-item partial returns, and a bilingual quick guide, recorded in the central bilingual changelog).
+- Header: PT/EN codes next to the language flags.
+
 ## 1.8.0 — Project minor release status — 2026-11-24
 
 - Synchronized the site release status and package metadata with the project's official 1.8.0 release (deleting an in-progress loan registered by mistake from the Returns detail panel, with its units returned to stock; editors within 24 hours, administrators at any time; recorded in the central bilingual changelog).
